@@ -1,0 +1,1687 @@
+/* =========================================================
+   Sua Marca: estilos do site público
+   Ordem: fontes, tokens, base, cabeçalho, topo (hero), seções,
+   componentes, rodapé, botões flutuantes, assistente, movimento.
+   ========================================================= */
+
+/* Fontes hospedadas no próprio site (licença SIL OFL 1.1, ver assets/fonts/) */
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400 900;
+    font-display: swap;
+    src: url('../fonts/inter-latin.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400 600;
+    font-display: swap;
+    src: url('../fonts/jetbrains-mono-latin.woff2') format('woff2');
+}
+
+:root {
+    --largura: 1180px;
+    --medida: 760px; /* largura de leitura: títulos longos, listas, perguntas, etapas. Grades usam a largura toda da seção */
+    /* Cores: direção "Luz de poste" (v2). Grafite escuro, texto claro e dois neons chapados, sem brilho nem degradê.
+       Contrastes (WCAG) sobre #18191e: texto 15,5:1 · suave 9,1:1 · laranja 6,7:1 · ciano 11,1:1 */
+    --fundo: #18191e;
+    --painel: #212228;
+    --papel: #2a2b32;
+    --acento: #ff7a1a;
+    --acento-forte: #ff9a4d;  /* hover do botão laranja */
+    --acento-rgb: 255, 122, 26; /* o mesmo acento, para usar com transparência: rgba(var(--acento-rgb), .1) */
+    --ciano: #27e1ff;
+    --ciano-rgb: 39, 225, 255;
+    --sobre-acento: #120800;   /* texto sobre fundo de acento (e sobre o ciano) */
+    --texto: #f3f1ea;
+    --suave: #bdbab2;
+    --linha: rgba(243, 241, 234, .14);
+    --linha-forte: rgba(243, 241, 234, .42);
+    --tinta: #101114;            /* blocos de terminal */
+    --tinta-texto: #f3f1ea;
+
+    /* Fontes */
+    --f-corpo: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    --f-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+    /* Espaçamento */
+    --esp-1: 4px;
+    --esp-2: 8px;
+    --esp-3: 12px;
+    --esp-4: 16px;
+    --esp-5: 24px;
+    --esp-6: 32px;
+    --esp-7: 48px;
+    --esp-8: 72px;
+    --borda-raio: 16px;
+
+    /* Movimento: durações e curvas usadas em todo o site */
+    /* Só 3 durações no site: rápida (toque, mouse, menu), padrão (entradas) e lenta (topo, destaques).
+       Exceções com função própria: digitação, cursores piscando, brilho de fundo e efeitos presos à rolagem */
+    --dur-rapida: 150ms;
+    --dur-padrao: 400ms;
+    --dur-lenta: 650ms;
+    --dur-clique: var(--dur-rapida);
+    --dur-micro: var(--dur-rapida);
+    --dur-entrada: var(--dur-padrao);
+    --dur-digita: 480ms;
+    --ease-saida: cubic-bezier(.16, 1, .3, 1);
+    --ease-entrada: cubic-bezier(.7, 0, .84, 0);
+    --ease-padrao: cubic-bezier(.4, 0, .2, 1);
+    --desloc: 16px;
+    --passo: 40ms;           /* atraso entre itens de um mesmo grupo */
+    /* Hover dos cartões: sobe com "translate" (separado do "transform" das entradas, então um não atrasa o outro);
+       a sombra chega junto e a borda acende rápido */
+    --t-cartao: translate var(--dur-padrao) var(--ease-saida), box-shadow var(--dur-padrao) var(--ease-saida),
+        border-color var(--dur-rapida) var(--ease-padrao), background-color var(--dur-rapida) var(--ease-padrao);
+    --sombra-cartao: 0 0 0 1px rgba(var(--acento-rgb), .5);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+/* A barra do topo e os botões flutuantes são fixos: ao navegar por âncora ou com Tab,
+   o item focado para longe deles e não fica escondido */
+html { scroll-padding-top: 96px; scroll-padding-bottom: 96px; }
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+}
+
+body {
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: var(--f-corpo);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: hidden;
+    overflow-x: clip;
+}
+
+a { color: inherit; text-decoration: none; }
+h1, h2, h3 { font-weight: 700; line-height: 1.15; }
+ul, ol { list-style: none; }
+img, svg { max-width: 100%; }
+main:focus { outline: none; }
+/* Toque duplo rápido em links e botões não dá zoom */
+a, button, summary, label, input, textarea { touch-action: manipulation; }
+
+/* Foco sempre visível para quem navega pelo teclado */
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; } /* o contorno segue o canto de cada elemento */
+
+.sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Link "pular para o conteúdo": aparece só ao receber foco */
+.pular {
+    position: fixed; left: 12px; top: 12px; z-index: 100;
+    padding: 12px 16px; border-radius: 10px;
+    background: var(--acento); color: var(--sobre-acento); font-weight: 700;
+    transform: translateY(-160%);
+}
+.pular:focus { transform: none; }
+
+/* Barra fina de progresso de leitura (decorativa) */
+.progresso { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; pointer-events: none; }
+.progresso span {
+    display: block; height: 100%;
+    background: var(--acento);
+    transform: scaleX(0); transform-origin: 0 50%;
+}
+
+/* ---------- Cabeçalho: barra sólida, de ponta a ponta ---------- */
+.barra {
+    position: fixed; top: 0; left: 0; right: 0;
+    display: flex; justify-content: space-between; align-items: center; gap: var(--esp-3);
+    padding: 6px 12px 6px 16px;
+    background: var(--fundo);
+    border-bottom: 1px solid var(--linha);
+    transition: box-shadow var(--dur-micro) var(--ease-padrao);
+    z-index: 20;
+}
+.barra.rolou { box-shadow: 0 10px 20px -18px rgba(0, 0, 0, .6); }
+.marca { font-weight: 800; font-size: 1.1rem; letter-spacing: -.01em; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.marca-simbolo { display: block; height: 30px; width: auto; flex-shrink: 0; }
+/* Celular: "Sua" em cima de "Marca", para caber ao lado do botão e do menu até em 320px */
+.marca-nome { display: grid; line-height: 1.15; }
+@media (min-width: 720px) {
+    .marca-nome { display: inline; white-space: nowrap; }
+}
+
+.barra-direita { display: flex; align-items: center; gap: var(--esp-2); }
+.hamb {
+    display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px;
+    width: 44px; height: 44px; border-radius: 12px; cursor: pointer;
+}
+.hamb i { display: block; width: 24px; height: 2px; background: var(--acento); transition: transform var(--dur-micro) var(--ease-saida); }
+.hamb.ativo i:nth-child(1) { transform: translateY(4px) rotate(45deg); }
+.hamb.ativo i:nth-child(2) { transform: translateY(-4px) rotate(-45deg); }
+
+/* Menu do celular. Sem JavaScript, abre pelo próprio link (#nav). Com JavaScript, abre com animação. */
+.nav {
+    position: absolute; top: 100%; left: 0; right: 0;
+    display: none; flex-direction: column;
+    background: var(--painel);
+    border-bottom: 1px solid var(--linha);
+    overflow: hidden;
+    box-shadow: 0 20px 30px -22px rgba(0, 0, 0, .5);
+}
+.nav:target { display: flex; }
+/* O menu tem overflow: hidden; o contorno de foco fica por dentro do link para não ser cortado */
+.nav a:focus-visible { outline-offset: -3px; }
+.js .nav {
+    display: flex; visibility: hidden; opacity: 0;
+    clip-path: inset(0 0 100% 0 round 0);
+    transition: clip-path var(--dur-rapida) var(--ease-saida), opacity var(--dur-micro) var(--ease-padrao), visibility 0s linear var(--dur-rapida);
+}
+.js .nav.aberto {
+    visibility: visible; opacity: 1;
+    clip-path: inset(0 0 0 0 round 0);
+    transition: clip-path var(--dur-rapida) var(--ease-saida), opacity var(--dur-micro) var(--ease-padrao), visibility 0s;
+}
+.nav a { padding: 14px 20px; min-height: 48px; border-top: 1px solid var(--linha); font-size: 1rem; }
+.nav a:first-child { border-top: 0; }
+.nav a:hover, .nav a[aria-current="page"] { color: var(--acento); }
+
+/* Botão do topo */
+.btn-topo {
+    display: inline-flex; align-items: center; min-height: 44px;
+    padding: 10px 14px; border-radius: 12px; font-size: .85rem; font-weight: 700;
+    background: var(--acento); color: var(--sobre-acento); white-space: nowrap;
+    transition: transform var(--dur-clique) var(--ease-padrao), box-shadow var(--dur-micro) var(--ease-padrao);
+}
+.btn-topo:active { transform: scale(.97); }
+/* Celular bem estreito (até 380px): logo, botão e ☰ cabem na pílula sem o ☰ sair da tela */
+@media (max-width: 380px) {
+    .barra { gap: 6px; padding-left: 12px; }
+    .barra-direita { gap: 2px; }
+    .marca { font-size: .98rem; gap: 6px; }
+    .btn-topo { padding: 10px; font-size: .8rem; }
+}
+
+/* ---------- Topo (hero) ---------- */
+.topo-hero {
+    display: grid; align-content: center; gap: var(--esp-6);
+    padding: 104px 16px 48px;
+    max-width: var(--largura); margin: 0 auto;
+}
+.selo {
+    display: inline-flex; align-items: center; gap: 8px; width: fit-content;
+    font-size: .95rem; font-weight: 600; color: var(--suave);
+}
+.selo::before { content: ''; width: 8px; height: 8px; background: var(--ciano); }
+.hero-texto h1 {
+    font-size: clamp(2.1rem, 8.4vw, 3.5rem); font-weight: 800; line-height: 1.06;
+    margin: 0 0 var(--esp-4);
+    color: var(--texto);
+    letter-spacing: -.025em;
+    text-wrap: balance;
+}
+.hero-texto .hero-resumo { color: var(--suave); font-size: clamp(1.05rem, 3.4vw, 1.2rem); max-width: 560px; margin-top: var(--esp-2); }
+
+/* Itens separados por "·" quebram entre si, nunca no meio (evita "Desenvolvedor" numa linha e "Web" na outra) */
+.nw { white-space: nowrap; }
+.botoes { display: flex; flex-wrap: wrap; gap: var(--esp-3); margin-top: var(--esp-5); }
+/* No topo, botões e lista ficam mais perto da frase: em telas de 900px de altura a lista aparece inteira sem rolar */
+.topo-hero .botoes { margin-top: var(--esp-4); }
+.hero-nota { display: grid; gap: var(--esp-1); margin-top: var(--esp-3); font-size: .95rem; color: var(--suave); }
+.hero-nota li { padding-left: 18px; position: relative; }
+
+.hero-nota li::before { content: ''; position: absolute; left: 0; top: .65em; width: 6px; height: 6px; border-radius: 50%; background: var(--acento); }
+
+/* Celular: composição própria e botões largos para o polegar */
+@media (max-width: 719px) {
+    .topo-hero .botoes { flex-direction: column; }
+    .topo-hero .botoes .btn { width: 100%; justify-content: center; text-align: center; }
+    /* Topo mais curto: o celular de exemplo aparece antes. Nome e cargo seguem no Sobre e no rodapé;
+       a lista de garantias mostra só os 3 primeiros itens (a ordem é a do painel). */
+    .hero-nota li:nth-child(n+4) { display: none; }
+}
+
+/* ---------- Botões ---------- */
+.btn {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 48px;
+    padding: 13px 22px; border-radius: 12px;
+    font-weight: 700; font-size: 1rem; line-height: 1.3;
+    transition: transform var(--dur-micro) var(--ease-saida), box-shadow var(--dur-micro) var(--ease-padrao),
+        background-color var(--dur-micro) var(--ease-padrao), border-color var(--dur-micro) var(--ease-padrao), color var(--dur-micro) var(--ease-padrao);
+}
+.btn:hover { background-color: var(--acento); border-color: var(--acento); color: var(--sobre-acento); }
+.btn-sol:hover { background-color: var(--acento-forte); border-color: var(--acento-forte); }
+.btn:active { transform: scale(.97); transition-duration: var(--dur-clique); }
+.btn-sol { background: var(--acento); color: var(--sobre-acento);  }
+.btn-linha { border: 1px solid var(--linha-forte); color: var(--texto); }
+.btn-linha:hover { border-color: var(--acento); }
+
+/* ---------- Celular de exemplo no topo ----------
+   iPhone desenhado só com CSS e SVG: moldura fina de titânio, ilha dinâmica, barra de status e barra do Safari.
+   Dentro da tela, cada exemplo é uma mini-página de verdade (pasta exemplos/) num iframe de 390 px reduzido com scale().
+   As cores de espera são as de cada negócio de exemplo, não as do site, de propósito.
+   Medidas do aparelho em --u (1/270 da largura do celular): ele cresce ou encolhe inteiro, sem cortar.
+   Tela na proporção do iPhone 15 (393 × 852); com a moldura, o aparelho fica com cerca de 1 : 2,1.
+   A troca dos exemplos fica no main.js; sem JavaScript, só a padaria aparece. */
+.celular-exemplo {
+    --ce-duracao: 10s; /* tempo de cada exemplo na tela: o mesmo INTERVALO do main.js */
+    container-type: inline-size;
+    --ce-largura: min(250px, 72vw); /* a seção cresce um pouco no celular (o iPhone é mais alto), mas a mini-página fica legível */
+    justify-self: center; width: var(--ce-largura);
+    display: flex; flex-direction: column; align-items: center; gap: var(--esp-3);
+}
+/* Reserva a altura das bolinhas (44 px + espaço) desde o primeiro quadro: elas vêm depois do aparelho no HTML e, sem a reserva,
+   o bloco crescia 56 px logo após aparecer e empurrava o que está abaixo. 2,096 = altura ÷ largura do aparelho. */
+.js .celular-exemplo { min-height: calc(var(--ce-largura) * 2.096 + 44px + var(--esp-3)); }
+@media (min-width: 720px) {
+    /* Altura do aparelho ≈ altura da tela − 240 px (menu, margens e bolinhas), como antes; em telas baixas encolhe para caber */
+    .celular-exemplo { --ce-largura: clamp(230px, (100svh - 245px) * .476, 330px); }
+}
+@media (min-width: 720px) and (max-width: 1023px) {
+    /* Tablet: o celular fica abaixo do texto, então a altura dele soma na seção; limite menor para ela não crescer */
+    .celular-exemplo { --ce-largura: clamp(230px, (100svh - 245px) * .476, 300px); }
+}
+/* will-change: o aparelho inteiro vira uma camada própria, desenhada uma vez como um bloco. Sem isso, cada peça (ilha, barra do
+   endereço, página) arredondava a própria borda conforme a posição fracionária do celular na tela (entrada, rolagem da página,
+   fonte carregando) e a barra "descia e subia" 1 px em relação ao resto. É uma camada só, pequena (~250 × 520 px). */
+.ce-moldura { --u: calc(100cqw / 270); position: relative; width: 100%; will-change: transform; }
+/* Navegadores sem unidade cqw (Safari < 16, Firefox < 110): medida fixa no tamanho padrão do celular */
+@supports not (width: 1cqw) {
+    .ce-moldura { --u: .696px; }
+    @media (min-width: 720px) { .ce-moldura { --u: .93px; } }
+}
+
+/* Corpo do aparelho: aro de titânio (gradiente na borda) e borda preta fina em volta da tela */
+.ce-iphone {
+    position: relative;
+    padding: calc(6 * var(--u));
+    border: calc(2.4 * var(--u)) solid transparent; border-radius: calc(44 * var(--u));
+    background:
+        linear-gradient(#050506, #050506) padding-box,
+        linear-gradient(150deg, #a3a09b 0%, #55534f 16%, #2b2a29 38%, #75726d 60%, #2f2e2c 80%, #9a9792 100%) border-box;
+    box-shadow:
+        inset 0 0 0 calc(.8 * var(--u)) rgba(255, 255, 255, .07),
+        0 calc(2 * var(--u)) calc(4 * var(--u)) rgba(0, 0, 0, .22),
+        0 calc(26 * var(--u)) calc(50 * var(--u)) calc(-14 * var(--u)) rgba(0, 0, 0, .45),
+        0 calc(60 * var(--u)) calc(80 * var(--u)) calc(-40 * var(--u)) rgba(0, 0, 0, .3);
+}
+/* Botões laterais: à esquerda, botão de ação e volume (+ e −) num só traço recortado pela máscara; à direita, o de ligar */
+.ce-iphone::before, .ce-iphone::after {
+    content: ''; position: absolute; width: calc(2.2 * var(--u));
+    background: linear-gradient(90deg, #3a3937, #8f8c87 55%, #4a4946);
+}
+.ce-iphone::before {
+    left: calc(-4.6 * var(--u)); top: calc(92 * var(--u)); height: calc(124 * var(--u));
+    border-radius: calc(1.5 * var(--u)) 0 0 calc(1.5 * var(--u));
+    -webkit-mask: linear-gradient(#000 0 calc(20 * var(--u)), transparent 0 calc(34 * var(--u)), #000 0 calc(74 * var(--u)), transparent 0 calc(84 * var(--u)), #000 0);
+    mask: linear-gradient(#000 0 calc(20 * var(--u)), transparent 0 calc(34 * var(--u)), #000 0 calc(74 * var(--u)), transparent 0 calc(84 * var(--u)), #000 0);
+}
+.ce-iphone::after {
+    right: calc(-4.6 * var(--u)); top: calc(138 * var(--u)); height: calc(66 * var(--u));
+    border-radius: 0 calc(1.5 * var(--u)) calc(1.5 * var(--u)) 0;
+}
+
+/* Tela. --escala = largura da tela ÷ 390 (largura das mini-páginas). O main.js pode gravar o valor exato;
+   sem ele, o CSS calcula onde o navegador sabe dividir medidas, e nos outros usa um valor aproximado
+   (um pouco maior que o exato: melhor cortar 1 ou 2 px na direita do que sobrar uma faixa vazia). */
+.ce-tela {
+    --ce-chrome: #2f3236;       /* cinza-escuro das barras do Chrome do iPhone */
+    --ce-chrome-campo: #5a5e64; /* campo do endereço */
+    --escala: .6;
+    position: relative; aspect-ratio: 393 / 852; overflow: hidden; isolation: isolate;
+    border-radius: calc(36 * var(--u)); background: var(--ce-chrome);
+}
+@media (max-width: 359px) { .ce-tela { --escala: .52; } }
+@media (min-width: 720px) { .ce-tela { --escala: .62; } }
+@media (min-width: 720px) and (max-height: 740px) { .ce-tela { --escala: .56; } }
+@media (min-width: 720px) and (min-height: 820px) { .ce-tela { --escala: .7; } }
+@media (min-width: 720px) and (min-height: 870px) { .ce-tela { --escala: .73; } }
+@media (min-width: 720px) and (max-width: 1023px) and (min-height: 820px) { .ce-tela { --escala: .67; } }
+@supports (scale: calc(1px / 1px)) {
+    /* 253,2 de 270: largura da tela sem o aro e a borda preta (100cqw = largura do celular) */
+    .ce-tela { --escala: calc(100cqw * .93778 / 390px); }
+}
+/* Reflexo bem leve no vidro, por cima de tudo (não pega o clique) */
+.ce-tela::after {
+    content: ''; position: absolute; inset: 0; z-index: 5; pointer-events: none; border-radius: inherit;
+    background: linear-gradient(118deg, rgba(255, 255, 255, .14) 0%, rgba(255, 255, 255, 0) 30%);
+}
+
+/* Barra de status: hora à esquerda, sinal, wi-fi e bateria à direita, cada um centrado no seu lado da ilha */
+.ce-status {
+    position: absolute; inset: 0 0 auto; z-index: 3;
+    display: grid; grid-template-columns: 1fr calc(81 * var(--u)) 1fr; align-items: center; justify-items: center;
+    height: calc(36 * var(--u)); padding-top: calc(2 * var(--u));
+    color: #fff; font-family: var(--f-corpo); font-size: calc(11.5 * var(--u)); font-weight: 600; line-height: 1;
+    font-variant-numeric: tabular-nums; letter-spacing: -.01em;
+}
+.ce-hora { grid-column: 1; padding-left: calc(8 * var(--u)); }
+.ce-icones { grid-column: 3; display: flex; align-items: center; gap: calc(3.5 * var(--u)); padding-right: calc(6 * var(--u)); }
+.ce-icones svg { display: block; height: calc(7.4 * var(--u)); fill: currentColor; }
+.ce-i-sinal { width: calc(11 * var(--u)); }
+.ce-i-wifi { width: calc(10 * var(--u)); }
+.ce-i-bateria { width: calc(16.5 * var(--u)); height: calc(8 * var(--u)) !important; }
+/* Ilha dinâmica: pílula preta com a lente da câmera à direita */
+.ce-ilha {
+    position: absolute; z-index: 4; top: calc(7.5 * var(--u)); left: 50%;
+    width: calc(81 * var(--u)); height: calc(23 * var(--u)); margin-left: calc(-40.5 * var(--u));
+    border-radius: 99px;
+    background:
+        radial-gradient(circle at calc(100% - 11.5 * var(--u)) 50%, #232a3d 0 calc(2.6 * var(--u)), #0d0f16 calc(2.8 * var(--u)) calc(4.4 * var(--u)), transparent calc(4.6 * var(--u))),
+        #000;
+}
+
+/* Barra de cima do Chrome do iPhone: campo cinza com ícone de abas, endereço e compartilhar (tudo desenho) */
+.ce-chrome {
+    position: absolute; top: calc(36 * var(--u)); left: 0; right: 0; z-index: 3;
+    height: calc(34 * var(--u)); padding: calc(2 * var(--u)) calc(11 * var(--u)) calc(6 * var(--u));
+    background: var(--ce-chrome); color: #fff; font-family: var(--f-corpo); line-height: 1;
+}
+.ce-campo {
+    height: 100%; display: grid; grid-template-columns: calc(14 * var(--u)) minmax(0, 1fr) calc(14 * var(--u)); align-items: center; gap: calc(4 * var(--u));
+    padding: 0 calc(8 * var(--u)); border-radius: calc(13 * var(--u)); background: var(--ce-chrome-campo);
+}
+.ce-campo svg { display: block; width: calc(11 * var(--u)); height: calc(11 * var(--u)); justify-self: center; }
+.ce-endereco {
+    min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: center;
+    font-size: calc(10 * var(--u)); font-weight: 500; color: #fff;
+}
+/* Barra de baixo: voltar, avançar (apagado), novo, número de abas e menu */
+.ce-rodape {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; height: calc(44 * var(--u));
+    display: flex; align-items: flex-start; justify-content: space-around; padding: calc(4 * var(--u)) calc(6 * var(--u)) 0;
+    background: var(--ce-chrome); color: #fff;
+}
+.ce-rodape > svg, .ce-nav > svg { width: calc(17 * var(--u)); height: calc(17 * var(--u)); margin-top: calc(5 * var(--u)); }
+/* Botões que funcionam: ocupam o mesmo espaço do desenho (a barra não muda); a área de toque, invisível, é maior */
+.ce-nav { position: relative; width: calc(17 * var(--u)); height: calc(22 * var(--u)); display: flex; justify-content: center; align-items: flex-start; padding: 0; border: 0; border-radius: calc(5 * var(--u)); background: none; color: inherit; cursor: pointer; touch-action: manipulation; }
+.ce-nav > * { flex-shrink: 0; }
+.ce-nav::after { content: ''; position: absolute; inset: 0 calc(-11 * var(--u)) calc(-14 * var(--u)); }
+.ce-nav[aria-disabled="true"] { opacity: .38; cursor: default; }
+.ce-nav:focus-visible, .ce-abas-ok:focus-visible, .ce-aba:focus-visible { outline: 2px solid var(--ciano); outline-offset: 2px; }
+/* Tela de abas aberta pela pessoa: fica por cima das barras, aceita toque e rola */
+.ce-abas.escolhendo { z-index: 4; opacity: 1; pointer-events: auto; }
+.ce-abas.escolhendo .ce-abas-janela { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.ce-abas.escolhendo .ce-aba { cursor: pointer; }
+.ce-abas.escolhendo .ce-aba.atual { box-shadow: 0 0 0 calc(2.6 * var(--u)) #5b9bff; }
+.ce-abas.escolhendo .ce-abas-lista { padding-top: calc(3 * var(--u)); padding-bottom: calc(8 * var(--u)); }
+.ce-rodape-novo {
+    width: calc(26 * var(--u)); height: calc(26 * var(--u)); display: grid; place-items: center; border-radius: 50%;
+    background: rgba(255, 255, 255, .18);
+}
+.ce-rodape-novo svg { width: calc(12 * var(--u)); height: calc(12 * var(--u)); }
+.ce-abas-n {
+    display: grid; place-items: center; box-sizing: border-box;
+    font-family: var(--f-corpo); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1;
+}
+.ce-abas-n-barra {
+    width: calc(17 * var(--u)); height: calc(17 * var(--u)); margin-top: calc(5 * var(--u)); border: calc(1.6 * var(--u)) solid currentColor;
+    border-radius: calc(4.5 * var(--u)); font-size: calc(8.5 * var(--u));
+}
+
+/* Grade de abas (troca de exemplo): cartões em duas colunas sobre fundo quase preto, como no Chrome */
+.ce-abas {
+    position: absolute; inset: 0; z-index: 2; overflow: hidden; background: #17181a; color: #e8eaed; font-family: var(--f-corpo);
+    opacity: 0; visibility: hidden; pointer-events: none;
+}
+.ce-abas.aberta { visibility: visible; }
+.ce-abas-topo {
+    position: absolute; top: calc(38 * var(--u)); left: 0; right: 0; height: calc(34 * var(--u));
+    display: flex; align-items: center; justify-content: space-between; padding: 0 calc(12 * var(--u)); color: #fff;
+}
+.ce-abas-topo > svg { width: calc(13 * var(--u)); height: calc(13 * var(--u)); }
+.ce-seg { display: flex; padding: calc(2 * var(--u)); border-radius: calc(11 * var(--u)); background: #2c2d30; }
+.ce-seg-item { width: calc(34 * var(--u)); height: calc(22 * var(--u)); display: grid; place-items: center; border-radius: calc(9 * var(--u)); }
+.ce-seg-item svg { width: calc(13 * var(--u)); height: calc(13 * var(--u)); }
+.ce-seg-ativo { background: #fff; color: #17181a; }
+.ce-abas-n-grade { width: calc(15 * var(--u)); height: calc(15 * var(--u)); border: calc(1.5 * var(--u)) solid currentColor; border-radius: calc(4 * var(--u)); font-size: calc(8 * var(--u)); }
+/* Janela entre o cabeçalho e a barra de baixo da grade: os cartões que rolam são cortados nela, não passam por cima dos ícones */
+.ce-abas-janela { position: absolute; top: calc(76 * var(--u)); left: 0; right: 0; bottom: calc(52 * var(--u)); overflow: hidden; }
+.ce-abas-lista {
+    position: absolute; top: 0; left: 0; right: 0; padding: 0 calc(10 * var(--u));
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(8 * var(--u)); align-content: start;
+}
+.ce-aba { position: relative; border-radius: calc(12 * var(--u)); background: #303134; }
+.ce-aba-cab { display: flex; align-items: center; gap: calc(5 * var(--u)); height: calc(21 * var(--u)); padding: 0 calc(7 * var(--u)); }
+.ce-aba-icone { flex-shrink: 0; width: calc(10 * var(--u)); height: calc(10 * var(--u)); border-radius: 50%; background: var(--ce-acento); }
+.ce-aba-titulo { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: calc(8 * var(--u)); font-weight: 600; }
+.ce-aba-x { flex-shrink: 0; width: calc(7 * var(--u)); height: calc(7 * var(--u)); color: #bdc1c6; }
+.ce-aba-corpo {
+    height: calc(138 * var(--u)); margin: 0 calc(4 * var(--u)) calc(4 * var(--u)); overflow: hidden; border-radius: calc(8 * var(--u));
+    background: var(--ce-bg); color: var(--ce-titulo); text-align: center;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(3 * var(--u));
+}
+.ce-aba-corpo::before { content: ''; width: calc(20 * var(--u)); height: calc(20 * var(--u)); margin-bottom: calc(3 * var(--u)); border-radius: 50%; background: var(--ce-acento); }
+.ce-aba-corpo b { font-size: calc(9.5 * var(--u)); font-weight: 700; }
+.ce-aba-corpo small { font-size: calc(7 * var(--u)); color: var(--ce-suave); }
+.ce-aba-selecao {
+    position: absolute; left: 0; top: 0; box-sizing: border-box; border: calc(2.6 * var(--u)) solid #5b9bff; border-radius: calc(13 * var(--u));
+    pointer-events: none; opacity: 0;
+}
+.ce-abas-baixo {
+    position: absolute; left: 0; right: 0; bottom: 0; height: calc(52 * var(--u)); background: #17181a;
+    display: flex; align-items: center; justify-content: center; padding-bottom: calc(6 * var(--u));
+}
+.ce-abas-novo { width: calc(26 * var(--u)); height: calc(26 * var(--u)); display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, .18); color: #e8eaed; position: relative; top: calc(2 * var(--u)); }
+.ce-abas-novo svg { width: calc(12 * var(--u)); height: calc(12 * var(--u)); }
+.ce-abas-ok { position: absolute; right: calc(6 * var(--u)); padding: calc(8 * var(--u)); border: 0; background: none; cursor: pointer; font-family: inherit; font-size: calc(10.5 * var(--u)); font-weight: 600; color: #fff; }
+
+/* Cada exemplo ocupa a área entre as barras do Chrome; só o .ativo aparece (na troca, o .animando também) */
+.ce-site {
+    position: absolute; inset: calc(70 * var(--u)) 0 calc(44 * var(--u)); overflow: hidden;
+    background: var(--ce-bg); color: var(--ce-titulo);
+    opacity: 0; visibility: hidden;
+}
+.ce-site.ativo { opacity: 1; visibility: visible; }
+.ce-site.animando { opacity: 1; visibility: visible; z-index: 2; pointer-events: none; transform-origin: 0 0; }
+/* Fundo de espera: nome e endereço do negócio enquanto a mini-página carrega (ou se ela não puder ser mostrada) */
+.ce-espera {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(4 * var(--u));
+    padding: calc(14 * var(--u)); text-align: center; font-family: var(--f-corpo); line-height: 1.2;
+}
+.ce-espera::before {
+    content: ''; width: calc(30 * var(--u)); height: calc(30 * var(--u)); margin-bottom: calc(4 * var(--u));
+    border-radius: 50%; background: var(--ce-acento);
+}
+.ce-espera b { font-size: calc(15 * var(--u)); font-weight: 700; color: var(--ce-titulo); }
+.ce-espera small { font-size: calc(10 * var(--u)); color: var(--ce-suave); }
+/* A mini-página tem 390 px de largura e é reduzida para caber na tela; a altura compensa a redução */
+.ce-quadro {
+    position: absolute; top: 0; left: 0; z-index: 1; display: block;
+    width: 390px; height: calc(100% / var(--escala, .62)); border: 0;
+    background: transparent;
+    transform: scale(var(--escala, .62)); transform-origin: top left;
+}
+/* Iframe ainda sem endereço (o main.js carrega na vez dele) ou que falhou: fica só o fundo de espera */
+.ce-quadro:not([src]), .ce-site.sem-quadro .ce-quadro { visibility: hidden; }
+/* Barrinha de início do iPhone: inverte a cor do que está atrás, para aparecer em site claro e escuro */
+.ce-inicio {
+    position: absolute; z-index: 4; bottom: calc(5 * var(--u)); left: 50%;
+    width: calc(86 * var(--u)); height: calc(3.4 * var(--u)); margin-left: calc(-43 * var(--u));
+    border-radius: 99px; background: #fff; pointer-events: none;
+}
+/* Exemplos claros ganham barrinha escura (cor fixa: o mix-blend-mode antigo obrigava a reler o fundo a cada quadro da rolagem) */
+.ce-tela:has(.ce-padaria.ativo, .ce-clinica.ativo, .ce-pet.ativo, .ce-salao.ativo) .ce-inicio { background: #14110d; }
+/* Com a grade de abas escura aberta (troca de exemplo), a barrinha volta a ser clara */
+.ce-tela:has(.ce-abas.aberta) .ce-inicio { background: #fff; }
+/* Navegadores sem :has() mantêm a inversão de cor de antes */
+@supports not selector(:has(*)) {
+    .ce-inicio { mix-blend-mode: difference; }
+}
+
+/* Cores de cada negócio (iguais às das mini-páginas), só para o fundo de espera */
+.ce-padaria { --ce-bg: #fdf6ea; --ce-titulo: #3b2a1e; --ce-suave: #7a5c47; --ce-acento: #e0913f; }
+.ce-advocacia { --ce-bg: #1b2333; --ce-titulo: #f4efe4; --ce-suave: #a6aec0; --ce-acento: #c9a45c; }
+.ce-clinica { --ce-bg: #f3f8fa; --ce-titulo: #10343c; --ce-suave: #4f6d75; --ce-acento: #1c8380; }
+.ce-barbearia { --ce-bg: #171412; --ce-titulo: #f5ecdf; --ce-suave: #a89a88; --ce-acento: #e3a13b; }
+.ce-pet { --ce-bg: #f4f0ff; --ce-titulo: #2c1f63; --ce-suave: #6d6290; --ce-acento: #5b3fd1; }
+.ce-salao { --ce-bg: #fbeff0; --ce-titulo: #4a1d2b; --ce-suave: #85606c; --ce-acento: #a1385a; }
+.ce-oficina { --ce-bg: #23262b; --ce-titulo: #fff; --ce-suave: #9da2aa; --ce-acento: #ffc61a; }
+
+/* Bolinhas abaixo do celular (só com JavaScript, que é quem faz a troca).
+   Área de toque de 36 × 44 px; a bolinha visível é o ::before e a barrinha que enche é o ::after. */
+.ce-pontos { display: none; gap: 2px; max-width: 100%; }
+.js .ce-pontos { display: flex; }
+.ce-ponto { position: relative; width: 44px; min-width: 26px; flex: 0 1 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation; }
+.ce-ponto::before, .ce-ponto::after {
+    content: ''; position: absolute; top: 50%; left: 50%; height: 8px; margin-top: -4px; border-radius: 99px;
+}
+.ce-ponto::before { width: 8px; margin-left: -4px; background: rgba(243, 241, 234, .5); }
+.ce-ponto:hover::before { background: rgba(243, 241, 234, .85); }
+.ce-ponto.ativo::before, .ce-ponto.ativo::after { width: 26px; margin-left: -13px; }
+.ce-ponto.ativo::after { background: var(--ciano); transform-origin: left; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .ce-ponto::before { transition: width var(--dur-padrao) var(--ease-saida), margin-left var(--dur-padrao) var(--ease-saida), background var(--dur-micro); }
+    /* Barrinha enche durante a vez de cada exemplo (mesmo tempo do main.js); congela enquanto o carrossel está pausado */
+    .ce-ponto.ativo::after { animation: ce-enche var(--ce-duracao, 10s) linear both; }
+    .celular-exemplo.pausado .ce-ponto.ativo::after { animation-play-state: paused; }
+}
+@keyframes ce-enche { from { transform: scaleX(0); } }
+
+/* ---------- Seções ---------- */
+.secao { max-width: var(--largura); margin: 0 auto; padding: var(--esp-7) 16px; }
+.rotulo { color: var(--acento); font-size: .95rem; font-weight: 700; margin-bottom: 10px; width: fit-content; max-width: 100%; }
+.lead { font-size: clamp(1.15rem, 3vw, 1.35rem); color: var(--suave); max-width: var(--medida); }
+/* Sobre: foto acima do texto no celular, ao lado em telas maiores */
+.sobre-autor { display: grid; gap: var(--esp-4); margin-top: var(--esp-5); }
+.autor-foto { margin: 0; display: grid; gap: 8px; justify-items: start; }
+.autor-foto img { width: min(100%, 260px); height: auto; aspect-ratio: 1; border-radius: 14px; object-fit: cover; }
+.autor-foto figcaption { font-size: .95rem; color: var(--suave); display: grid; gap: .15rem; }
+.autor-cargo { color: var(--texto, inherit); font-weight: 600; }
+/* Sobre em forma de carta: apresentação curta, depois a promessa em letra grande, na cor do texto */
+.sobre-texto .lead { color: var(--texto); text-wrap: pretty; }
+.sobre-promessas { list-style: none; margin: var(--esp-5) 0 0; padding: 0; display: grid; gap: var(--esp-3); max-width: 56ch; }
+.sobre-promessas li { font-size: clamp(1.05rem, 2.6vw, 1.2rem); line-height: 1.55; color: var(--texto); padding-left: var(--esp-4); border-left: 2px solid var(--acento); text-wrap: pretty; }
+.sobre-promessas strong { font-weight: 700; margin-right: .3em; }
+@media (min-width: 720px) {
+    .sobre-autor { grid-template-columns: 260px minmax(0, 1fr); align-items: start; gap: var(--esp-7); }
+}
+.secao h2:not(.rotulo) { font-size: clamp(1.8rem, 5.4vw, 2.9rem); font-weight: 800; letter-spacing: -.02em; margin-bottom: 16px; text-wrap: balance; }
+.destaque { font-size: clamp(1.5rem, 4.6vw, 2.3rem); font-weight: 700; line-height: 1.2; color: var(--texto); max-width: var(--medida); margin-bottom: 16px; text-wrap: balance; }
+/* Problema: duas colunas lado a lado, sem caixas; o lado "explica" ganha o acento */
+.comparativo { display: grid; gap: var(--esp-6); margin-top: var(--esp-6); }
+.comp-coluna h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: var(--esp-3); padding-bottom: var(--esp-2); border-bottom: 1px solid var(--linha); }
+.comp-bom h3 { color: var(--acento); border-bottom-color: var(--acento); }
+.comp-coluna ul { display: grid; gap: var(--esp-3); }
+.comp-coluna li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--esp-3); align-items: start; color: var(--suave); }
+.comp-coluna li svg { margin-top: .2em; }
+.comp-ruim li svg { color: var(--suave); opacity: .7; }
+.comp-bom li { color: var(--texto); }
+.comp-bom li svg { color: var(--acento); }
+@media (min-width: 720px) {
+    .comparativo { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--esp-7); }
+}
+/* Para quem é: sem JavaScript, uma lista simples; com JavaScript, botões de ramo e um painel que muda */
+.seg { margin-top: var(--esp-6); }
+.seg-lista { display: grid; gap: var(--esp-4); }
+.seg-lista li { display: grid; gap: var(--esp-1); }
+.seg-lista strong { font-weight: 700; }
+.seg-lista span { color: var(--suave); }
+.seg-ativo .seg-lista { display: none; }
+.seg-botoes { display: flex; flex-wrap: wrap; gap: var(--esp-2); }
+.seg-botao { font: inherit; font-size: .98rem; font-weight: 600; color: var(--texto); background: transparent; border: 1px solid var(--linha-forte); border-radius: 999px; padding: 10px 16px; min-height: 44px; cursor: pointer; transition: background-color var(--dur-curta, .15s) ease, color var(--dur-curta, .15s) ease, border-color var(--dur-curta, .15s) ease; }
+.seg-botao:hover { border-color: var(--acento); }
+.seg-botao[aria-pressed="true"] { background: var(--acento); border-color: var(--acento); color: var(--sobre-acento); }
+.seg-botao:active { transform: scale(.97); }
+.seg-painel { margin-top: var(--esp-6); padding-top: var(--esp-5); border-top: 1px solid var(--linha-forte); display: grid; gap: var(--esp-3); justify-items: start; }
+.seg-painel h3 { font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.15; text-wrap: balance; }
+.seg-painel p { font-size: clamp(1.15rem, 3vw, 1.35rem); color: var(--texto); max-width: 52ch; }
+.seg-painel .btn { margin-top: var(--esp-2); }
+
+/* Serviços: linhas separadas por filete, sem caixas nem numeração */
+.linha-tempo { display: grid; border-top: 1px solid var(--linha-forte); }
+.linha-tempo > li { display: grid; gap: var(--esp-2); padding: 26px 0; border-bottom: 1px solid var(--linha); align-items: start; }
+.linha-tempo h3 { font-size: 1.3rem; letter-spacing: -.01em; }
+.linha-tempo p { color: var(--suave); max-width: 52ch; }
+.servico-corpo { display: grid; gap: var(--esp-2); }
+.mais-servico { display: inline-flex; align-items: center; min-height: 44px; color: var(--acento); font-weight: 700; width: fit-content; }
+.mais-servico:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 720px) {
+    .linha-tempo > li { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: var(--esp-7); }
+}
+.incluso { display: grid; gap: 6px; padding: 0; color: var(--suave); }
+.incluso li { padding-left: 18px; position: relative; }
+.incluso li::before { content: ''; position: absolute; left: 0; top: .7em; width: 6px; height: 6px; background: var(--acento); }
+.resultado { padding: 12px 16px; border-radius: 10px; background: var(--papel); border-left: 3px solid var(--acento); }
+
+/* Projetos: cartão com imagem 4:3 */
+.projetos { display: grid; gap: 22px; }
+.projeto {
+    display: flex; flex-direction: column;
+    border-radius: 14px; overflow: hidden;
+    background: var(--painel);
+    border: 1px solid var(--linha);
+}
+.projeto-imagem {
+    display: block; position: relative; overflow: hidden;
+    background: var(--papel);
+}
+/* Moldura de navegador: barra escura com o endereço, e o print por baixo */
+.projeto-barra { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; background: var(--tinta); }
+.projeto-barra i { width: 9px; height: 9px; border-radius: 50%; background: rgba(239, 231, 218, .3); }
+.projeto-dominio { margin-left: 10px; padding: 3px 12px; border-radius: 999px; background: rgba(239, 231, 218, .12); color: var(--tinta-texto); font-size: .78rem; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.projeto-imagem img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: top center; transition: transform var(--dur-padrao) var(--ease-saida); }
+.projeto-imagem:has(.projeto-barra) { aspect-ratio: auto; }
+.projeto-imagem:has(.projeto-sem-imagem) { aspect-ratio: 3 / 2; }
+.projeto-sem-imagem {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    font-size: 5rem; font-weight: 800; color: rgba(var(--acento-rgb), .4);
+}
+.projeto-corpo { display: flex; flex: 1; flex-direction: column; gap: 8px; padding: 22px 22px 24px; }
+.tipo { font-size: .9rem; font-weight: 700; color: var(--acento); }
+.projeto h2, .projeto h3 { font-size: 1.4rem; color: var(--texto); margin: 0; }
+.projeto p { color: var(--suave); font-size: 1rem; margin-bottom: 10px; }
+/* margin-top: auto leva o botão ao rodapé do card, alinhado entre os projetos */
+.projeto-botao { align-self: flex-start; margin-top: auto; padding: 11px 18px; font-size: .95rem; }
+@media (min-width: 720px) { .projetos { grid-template-columns: 1fr 1fr; } }
+/* Em colunas, cada card usa as mesmas linhas da grade (subgrid): segmento, título, texto e botão ficam alinhados entre os cards, mesmo com títulos de 1 ou 2 linhas */
+@media (min-width: 720px) {
+    .projetos { row-gap: 0; }
+    .projeto { grid-row: span 5; display: grid; grid-template-rows: subgrid; margin-bottom: 22px; }
+    .projeto-corpo { grid-row: 2 / span 4; display: grid; grid-template-rows: subgrid; gap: 0; align-content: stretch; }
+    .projeto-corpo .tipo { grid-row: 1; margin-bottom: 8px; }
+    .projeto-corpo h2, .projeto-corpo h3 { grid-row: 2; margin-bottom: 8px; }
+    .projeto-corpo p { grid-row: 3; }
+    .projeto-corpo .projeto-botao { grid-row: 4; align-self: end; justify-self: start; margin-top: 0; }
+}
+@media (min-width: 1024px) { .projetos { grid-template-columns: repeat(3, 1fr); } }
+/* Um projeto só: vira vitrine. Print em moldura de navegador sobre fundo de papel, texto grande ao lado */
+.projeto:only-child { border-radius: 20px; }
+.projeto:only-child .projeto-imagem { padding: clamp(20px, 5vw, 44px); background: var(--papel); }
+.projeto:only-child .projeto-imagem:has(.projeto-barra) { aspect-ratio: auto; }
+.projeto:only-child .projeto-imagem img { border-radius: 0 0 8px 8px; }
+.projeto:only-child .projeto-barra { border-radius: 8px 8px 0 0; }
+.projeto:only-child .projeto-imagem > .projeto-barra, .projeto:only-child .projeto-imagem > img { box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .45); }
+.projeto:only-child .projeto-corpo { gap: 14px; padding: clamp(24px, 4vw, 44px); }
+.projeto:only-child h2, .projeto:only-child h3 { font-size: clamp(1.9rem, 3.4vw, 2.9rem); line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; order: 1; }
+.projeto:only-child .tipo { order: 2; align-self: flex-start; padding: 4px 12px; border-radius: 999px; background: rgba(var(--acento-rgb), .1); }
+.projeto:only-child p { order: 3; max-width: 44ch; font-size: 1.1rem; line-height: 1.6; margin: 0; color: var(--texto); }
+.projeto:only-child .projeto-botao { order: 4; margin-top: 10px; padding: 14px 26px; font-size: 1rem; background: var(--acento); border-color: var(--acento); color: var(--sobre-acento); }
+.projeto:only-child .projeto-botao:hover, .projeto:only-child .projeto-botao:focus-visible { background: var(--acento-forte); border-color: var(--acento-forte); }
+.projeto:only-child .projeto-imagem:hover img { transform: none; }
+@media (min-width: 720px) {
+    .projeto:only-child { grid-column: 1 / -1; grid-row: auto; grid-template-rows: none; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+    .projeto:only-child .projeto-imagem { display: flex; flex-direction: column; justify-content: center; }
+    .projeto:only-child .projeto-corpo { grid-row: auto; display: flex; flex-direction: column; justify-content: center; }
+}
+/* Aviso de que vêm mais projetos: faixa em tom de papel, sem linha */
+.projetos-todos { margin-top: 32px; text-align: center; }
+
+/* Estado "em breve" dos projetos */
+.vazio { display: grid; gap: 28px; padding: clamp(22px, 4vw, 40px); border-radius: 14px; border: 1px solid var(--linha); background: var(--papel); }
+.vazio-texto { display: grid; gap: 12px; max-width: var(--medida); }
+.vazio-texto h2, .vazio-texto h3 { font-size: clamp(1.5rem, 4.5vw, 2rem); margin: 0; }
+.vazio-texto p { color: var(--suave); font-size: 1.05rem; }
+.vazio-texto .btn { justify-self: start; margin-top: 6px; }
+.vazio-tag { font-size: .9rem; font-weight: 700; color: var(--acento); }
+
+/* Depoimentos */
+.depoimentos { display: grid; gap: 16px; }
+.depoimento {
+    padding: 24px; border-radius: var(--borda-raio);
+    background: var(--painel);
+    border: 1px solid var(--linha);
+}
+.depoimento blockquote { color: var(--texto); font-size: 1.1rem; margin-bottom: 12px; }
+.depoimento figcaption { color: var(--suave); font-size: .95rem; }
+
+/* Perguntas frequentes (abre e fecha com altura animada pelo JavaScript) */
+.faq { display: grid; gap: 10px; max-width: var(--medida); }
+.faq details { border-bottom: 1px solid var(--linha); }
+.faq details:first-child { border-top: 1px solid var(--linha-forte); }
+.faq summary { transition: color var(--dur-rapida) var(--ease-padrao); }
+.faq details:hover summary { color: var(--acento); }
+.faq summary {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    min-height: 60px; padding: 14px 4px;
+    cursor: pointer; font-weight: 700; font-size: 1.08rem; color: var(--texto); list-style: none;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq-ajuda { margin-top: var(--esp-5); }
+/* Botão cheio na cor do acento: é o caminho para quem terminou as perguntas e ainda tem dúvida */
+.link-assistente {
+    font: inherit; font-size: 1.05rem; font-weight: 700; min-height: 48px; padding: 12px 22px; cursor: pointer;
+    background: var(--acento); color: var(--sobre-acento); border: 1px solid var(--acento); border-radius: 999px;
+    transition: border-color var(--dur-micro) var(--ease-padrao), background-color var(--dur-micro) var(--ease-padrao), transform var(--dur-clique, .1s) var(--ease-padrao);
+}
+.link-assistente:hover { background: var(--acento-forte); border-color: var(--acento-forte); }
+.link-assistente:active { transform: scale(.97); }
+.link-assistente[hidden] { display: none; }
+.faq summary::after {
+    content: '+'; flex-shrink: 0; color: var(--acento); font-size: 1.5rem; font-weight: 400; line-height: 1;
+    transition: transform var(--dur-micro) var(--ease-saida);
+}
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq-corpo { overflow: hidden; }
+.faq-corpo p { color: var(--suave); padding: 0 4px 18px; font-size: 1.05rem; }
+
+/* ---------- Contato: ponto de chegada da página ---------- */
+.contato {
+    margin-top: var(--esp-6); margin-bottom: var(--esp-6);
+    padding-top: var(--esp-8); padding-bottom: var(--esp-8);
+}
+@keyframes pisca { 50% { opacity: 0; } }
+.contato .lead { margin-bottom: var(--esp-2); }
+/* Cartão "quem responde": foto pequena, nome e prazo, logo acima do formulário */
+.quem-responde {
+    display: flex; align-items: center; gap: 14px; max-width: 620px; margin: var(--esp-4) 0 var(--esp-2);
+    padding: 14px 16px; border-radius: var(--borda-raio);
+    background: var(--painel); border: 1px solid var(--linha);
+}
+.quem-responde img { width: 56px; height: 56px; border-radius: 50%; flex-shrink: 0; object-fit: cover; }
+.quem-responde p { color: var(--suave); font-size: .95rem; line-height: 1.5; }
+.quem-responde .quem-titulo { color: var(--texto); font-weight: 700; font-size: 1rem; }
+
+/* Formulário de contato */
+.form-contato { display: grid; gap: 14px; margin: 26px 0 18px; max-width: 620px; }
+.campo { display: grid; gap: 6px; }
+.campo label { font-size: 1rem; color: var(--suave); font-weight: 600; }
+.form-contato input,
+.form-contato textarea {
+    font: inherit; color: var(--texto); min-height: 48px;
+    background: var(--painel); border: 1px solid var(--linha-forte);
+    border-radius: 10px; padding: 12px 14px; width: 100%;
+    transition: border-color var(--dur-micro) var(--ease-padrao), box-shadow var(--dur-micro) var(--ease-padrao);
+}
+.form-contato input:focus,
+.form-contato textarea:focus { outline: none; border-color: var(--acento); box-shadow: 0 0 0 3px rgba(var(--acento-rgb), .22); }
+.form-contato .btn { justify-self: start; border: 0; cursor: pointer; font-family: inherit; }
+.form-contato .btn[disabled] { cursor: progress; opacity: .85; }
+.form-contato.enviando .btn::after {
+    content: ''; display: inline-block; width: .55em; height: 1em; margin-left: 4px;
+    background: currentColor; animation: pisca 1s steps(1) infinite;
+}
+.privacidade-form { font-size: .95rem; color: var(--suave); max-width: 620px; }
+/* Área de toque de 44px sem mudar o espaçamento do texto (a margem negativa compensa o padding) */
+.privacidade-form a { color: var(--acento); text-decoration: underline; display: inline-block; padding: 12px 0; margin: -8px 0; }
+
+/* Pergunta de sim/não (fieldset): as opções lado a lado, cada uma com área de toque de 44px */
+.campo-opcoes { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.campo-opcoes legend { font-size: 1rem; color: var(--suave); font-weight: 600; padding: 0; margin-bottom: 6px; width: 100%; }
+.campo-opcoes label { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--texto); font-weight: 500; cursor: pointer; }
+.form-contato .campo-opcoes input { width: 24px; height: 24px; min-height: 0; padding: 0; margin: 0; accent-color: var(--acento); cursor: pointer; }
+
+/* Campo escondido para robôs */
+.campo-mel { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.aviso {
+    display: flex; gap: 10px; align-items: baseline;
+    padding: 12px 14px; border-radius: 10px; font-weight: 600; margin-top: 14px; max-width: 620px;
+    animation: aparece var(--dur-padrao) var(--ease-padrao) both;
+}
+.aviso-sucesso { background: rgba(47, 138, 74, .16); color: #7fe0a0; border: 1px solid rgba(47, 138, 74, .45); }
+.aviso-falha { background: rgba(var(--acento-rgb), .1); color: var(--acento-forte); border: 1px solid rgba(var(--acento-rgb), .45); }
+.aviso-icone { display: inline-block; animation: marca-ok var(--dur-padrao) var(--ease-saida) 120ms both; }
+@keyframes aparece { from { opacity: 0; } }
+@keyframes marca-ok { from { opacity: 0; transform: scale(.4); } }
+
+/* ---------- Páginas internas (serviço, projetos e política) ---------- */
+.pagina { position: relative; padding: 96px 16px 40px; max-width: var(--largura); margin: 0 auto; }
+.pagina-topo { padding: 20px 0 30px; }
+.pagina-topo h1 { font-size: clamp(2.2rem, 7.4vw, 3.6rem); font-weight: 800; letter-spacing: -.025em; color: var(--texto); margin: 10px 0 12px; text-wrap: balance; }
+.pagina .secao { padding: 0; margin-top: 56px; }
+.pagina .secao:first-of-type { margin-top: 24px; }
+.pagina .botoes { margin-top: 28px; margin-bottom: 8px; }
+.voltar { margin-top: 36px; }
+.voltar a { display: inline-flex; align-items: center; min-height: 44px; color: var(--acento); font-weight: 700; }
+.ajuda { color: var(--suave); font-size: .95rem; }
+.migalhas { font-size: .95rem; color: var(--suave); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.migalhas a { color: var(--acento); min-height: 44px; display: inline-flex; align-items: center; }
+
+.detalhe-pagina p { margin-bottom: 14px; color: var(--suave); }
+.detalhe-pagina h2 { font-size: 1.4rem; margin: 28px 0 12px; letter-spacing: -.01em; }
+.detalhe-pagina .incluso { margin-bottom: 22px; }
+.detalhe-pagina .resultado { margin-bottom: 24px; color: var(--texto); }
+
+.texto-legal { max-width: var(--medida); }
+.texto-legal h2 { font-size: 1.3rem; color: var(--texto); margin: 34px 0 10px; }
+.texto-legal p:not(.rotulo), .texto-legal li { color: var(--suave); margin-bottom: 12px; font-size: 1.05rem; }
+.texto-legal ul { padding-left: 22px; margin-bottom: 12px; list-style: disc; }
+.texto-legal a { color: var(--acento); text-decoration: underline; }
+.pol-intro { margin-top: 18px; }
+
+.links-servicos { display: grid; gap: 12px; }
+.lead + .links-servicos { margin-top: 24px; }
+.links-servicos a {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px;
+    padding: 14px 18px; border-radius: 12px;
+    background: var(--painel); border: 1px solid var(--linha);
+    font-weight: 600;
+}
+.links-servicos a:hover, .links-servicos a:active { border-color: var(--acento); color: var(--acento); }
+
+/* Como funciona: lista numerada simples, com o número em destaque */
+.etapas { display: grid; max-width: var(--medida); border-top: 1px solid var(--linha-forte); }
+.etapas > li { position: relative; padding: 22px 0 22px 64px; border-bottom: 1px solid var(--linha); }
+.etapa-num { position: absolute; left: 0; top: 20px; font-size: 1.9rem; font-weight: 800; line-height: 1; color: var(--acento); }
+.etapas h3 { margin: 0 0 6px; font-size: 1.25rem; }
+.etapas p { color: var(--suave); }
+/* Como contratar: os dois modelos lado a lado */
+.modelos { display: grid; gap: var(--esp-4); margin-top: var(--esp-5); }
+.modelo { padding: 24px; border-radius: 14px; background: var(--painel); border: 1px solid var(--linha); display: grid; gap: var(--esp-2); align-content: start; }
+.modelo h3 { font-size: 1.3rem; }
+.modelo p { color: var(--suave); }
+.modelo-nome { color: var(--texto); font-weight: 800; font-size: 1.3rem; letter-spacing: -.01em; }
+.inclui { margin-top: var(--esp-6); max-width: var(--medida); }
+.inclui h3 { font-size: 1.2rem; margin: 0; }
+.inclui summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; cursor: pointer; list-style: none; border-block: 1px solid var(--linha); }
+.inclui summary::-webkit-details-marker { display: none; }
+.inclui summary::after { content: '+'; flex: none; color: var(--acento); font: 700 1.5rem/1 var(--f-mono); }
+.inclui[open] summary::after { content: '−'; }
+.inclui[open] summary { margin-bottom: var(--esp-4); }
+.regras { margin-top: var(--esp-5); max-width: 62ch; color: var(--suave); display: grid; gap: var(--esp-2); }
+@media (min-width: 720px) { .modelos { grid-template-columns: 1fr 1fr; } }
+/* Em telas largas, parágrafos de no máximo ~70 letras por linha (60ch: o "ch" é a largura do zero, maior que a letra média): o olho não se perde ao trocar de linha */
+.servico-corpo > p, .etapas p, .faq-corpo p { max-width: 60ch; }
+
+/* ---------- Rodapé ---------- */
+.rodape {
+    margin-top: 40px;
+    padding: 44px 16px 120px;
+    border-top: 1px solid var(--linha);
+    background: var(--papel);
+    color: var(--suave);
+}
+.rodape-cta {
+    max-width: var(--largura); margin: 0 auto 40px;
+    display: grid; gap: 14px;
+    padding: 28px; border-radius: 22px;
+    background: var(--painel); border: 1px solid var(--linha);
+}
+.rodape-cta .rodape-cta-titulo { color: var(--texto); font-size: clamp(1.4rem, 4vw, 2rem); line-height: 1.2; font-weight: 700; text-wrap: balance; }
+.rodape-cta p { color: var(--suave); }
+.rodape-cta .btn { justify-self: start; }
+.rodape-grade { max-width: var(--largura); margin: 0 auto; display: grid; gap: 30px; }
+.rodape-titulo { font-size: 1rem; color: var(--texto); margin-bottom: 8px; font-weight: 700; line-height: 1.4; }
+.rodape-grade p { margin-bottom: 8px; font-size: .95rem; color: var(--suave); }
+.rodape-grade a { display: flex; align-items: center; min-height: 44px; font-size: .95rem; color: var(--suave); overflow-wrap: anywhere; }
+.rodape-grade a:hover { color: var(--acento); }
+.rodape-base {
+    max-width: var(--largura); margin: 36px auto 0; padding-top: 20px;
+    border-top: 1px solid var(--linha);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    font-size: .9rem;
+}
+.rodape-base a { color: var(--acento); display: inline-flex; min-height: 44px; align-items: center; }
+@media (min-width: 720px) {
+    /* 1ª coluna (marca) mais larga; as outras (Serviços, Site, Contato) dividem o resto, com ou sem Serviços */
+    .rodape-grade { grid-template-columns: 1.4fr; grid-auto-flow: column; grid-auto-columns: 1fr; }
+}
+@media (min-width: 1024px) {
+    .rodape-cta { grid-template-columns: 1fr auto; align-items: center; padding: 34px 40px; }
+    .rodape-cta .btn { justify-self: end; }
+}
+
+/* ---------- Botões flutuantes ---------- */
+.wa-flutuante {
+    position: fixed; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 30;
+    display: inline-flex; align-items: center; gap: 8px; min-height: 52px;
+    padding: 13px 19px; border-radius: 999px;
+    background: #25d366; color: #04150a; font-weight: 700; font-size: 1rem;
+    box-shadow: 0 8px 20px -10px rgba(0, 0, 0, .5);
+    transition: transform var(--dur-micro) var(--ease-saida), opacity var(--dur-micro) var(--ease-padrao), visibility 0s;
+}
+.wa-flutuante:hover { background: #1fb457; }
+.wa-flutuante:active { transform: scale(.97); }
+.wa-flutuante .wa-icone { width: 22px; height: 22px; flex-shrink: 0; fill: currentColor; }
+/* Com JavaScript: aparece depois de rolar um pouco e some perto do formulário.
+   ".flutuantes-espera" vem no próprio HTML, então ele já começa escondido, sem piscar ao recarregar. */
+.wa-flutuante.espera, .flutuantes-espera .wa-flutuante {
+    opacity: 0; visibility: hidden; transform: translateY(16px) scale(.92); pointer-events: none;
+    transition: transform var(--dur-micro) var(--ease-entrada), opacity var(--dur-micro) var(--ease-padrao), visibility 0s linear var(--dur-micro);
+}
+/* Sem JavaScript ninguém tira a classe: o botão fica sempre à vista */
+@media (scripting: none) {
+    .flutuantes-espera .wa-flutuante { opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
+}
+.wa-flutuante::after {
+    content: ''; position: absolute; inset: 0; border-radius: inherit;
+    border: 2px solid #25d366; opacity: 0; pointer-events: none;
+}
+.wa-flutuante.chama::after { animation: pulso-unico var(--dur-lenta) var(--ease-saida) 1; }
+@keyframes pulso-unico {
+    from { opacity: .7; transform: scale(1); }
+    to   { opacity: 0; transform: scale(1.35); }
+}
+
+.topo-btn {
+    position: fixed; left: 16px; bottom: calc(80px + env(safe-area-inset-bottom, 0px)); z-index: 30;
+    display: grid; place-items: center;
+    width: 52px; height: 52px; border-radius: 50%;
+    border: 1px solid var(--acento); background: var(--painel); color: var(--acento);
+    cursor: pointer;
+    box-shadow: 0 8px 20px -12px rgba(0, 0, 0, .5);
+    opacity: 0; visibility: hidden; transform: translateY(12px);
+    transition: opacity var(--dur-micro) var(--ease-padrao), transform var(--dur-micro) var(--ease-saida),
+        background-color var(--dur-micro) var(--ease-padrao), color var(--dur-micro) var(--ease-padrao), visibility 0s linear var(--dur-micro);
+}
+.topo-btn.mostrar { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.topo-btn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.topo-btn:active { transform: scale(.94); }
+.topo-btn[hidden] { display: none; }
+.topo-btn:hover { background: var(--acento); color: var(--sobre-acento); }
+
+/* ---------- Assistente de perguntas (sem IA) ---------- */
+.chat-abrir {
+    position: fixed; left: 16px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 31;
+    display: inline-flex; align-items: center; gap: 9px; min-height: 52px;
+    padding: 11px 17px 11px 11px; border: 0; border-radius: 999px; cursor: pointer;
+    background: var(--tinta); color: var(--tinta-texto); font: inherit; font-weight: 700; font-size: 1rem;
+    box-shadow: 0 8px 20px -10px rgba(0, 0, 0, .6);
+    transition: opacity var(--dur-micro) var(--ease-saida), transform var(--dur-micro) var(--ease-saida), visibility 0s linear;
+}
+.chat-abrir:hover { background: #26262c; }
+.chat-abrir:active { transform: scale(.97); }
+.chat-abrir[hidden] { display: none; }
+/* Escondido só visualmente: continua alcançável pelo teclado e aparece ao receber foco */
+.flutuantes-espera .chat-abrir:not(:focus),
+.perto-rodape .chat-abrir:not(:focus),
+.perto-contato .chat-abrir:not(:focus),
+.perto-contato .topo-btn.mostrar:not(:focus),
+.perto-rodape .topo-btn.mostrar:not(:focus) { opacity: 0; pointer-events: none; transform: translateY(12px); }
+.chat-abrir-icone {
+    display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--acento); color: var(--sobre-acento); font-weight: 700;
+}
+.chat-painel {
+    position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 40;
+    display: flex; flex-direction: column;
+    max-height: min(74vh, 640px);
+    max-height: min(74dvh, 640px); /* dvh: altura sem a barra do navegador nem o teclado */
+    background: var(--painel); border: 1px solid var(--linha); border-radius: 20px;
+    box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .5);
+    overflow: hidden;
+}
+.chat-painel[hidden] { display: none; }
+.chat-painel.abrindo { animation: painel-abre var(--dur-rapida) var(--ease-saida) both; }
+@keyframes painel-abre { from { opacity: 0; transform: translateY(10px); } }
+@media (min-width: 720px) {
+    /* Encostado na esquerda e estreitando conforme a tela, para sobrar uns 32px até o conteúdo do meio
+       (a coluna central começa em cerca de 50vw - 537px). Em telas menores o painel flutua por cima. */
+    .chat-painel { left: 16px; right: auto; width: clamp(340px, calc(50vw - 593px), 400px); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); max-height: 640px; height: min(580px, 74dvh); }
+}
+/* Painel aberto no lugar do botão que o abriu, na mesma altura do WhatsApp. O "voltar ao topo"
+   ficaria meio escondido atrás dele (e ainda recebendo o foco do teclado): sai enquanto o painel está aberto */
+.chat-aberto .topo-btn { display: none; }
+.chat-cabeca {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 6px 8px 6px 16px; border-bottom: 1px solid var(--linha);
+}
+.chat-cabeca strong { color: var(--texto); font-size: 1.05rem; }
+.chat-fechar {
+    background: none; border: 0; color: var(--suave); font-size: 1.7rem; line-height: 1; cursor: pointer;
+    width: 44px; height: 44px; border-radius: 10px;
+}
+.chat-fechar:hover { color: var(--acento); }
+.chat-msgs {
+    flex: 1; min-height: 220px; overflow-y: auto; overscroll-behavior: contain;
+    padding: 16px; display: grid; gap: 10px; align-content: start;
+}
+.chat-bolha {
+    max-width: 90%; padding: 11px 14px; border-radius: 16px; font-size: .97rem; line-height: 1.5;
+    animation: linha-entra var(--dur-rapida) var(--ease-saida) both;
+}
+.chat-bolha p { margin: 0; }
+.chat-bot {
+    justify-self: start; display: grid; gap: 8px;
+    background: var(--papel); color: var(--texto); border-bottom-left-radius: 6px;
+}
+.chat-usuario { justify-self: end; background: var(--acento); color: var(--sobre-acento); font-weight: 600; border-bottom-right-radius: 6px; }
+.chat-link {
+    justify-self: start; color: var(--acento); font-weight: 700; font-size: .92rem;
+    text-decoration: underline; text-underline-offset: 3px; min-height: 32px; display: inline-flex; align-items: center;
+}
+.chat-form { display: flex; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--linha); }
+.chat-form input {
+    flex: 1; min-width: 0; min-height: 44px; font: inherit; color: var(--texto);
+    background: var(--fundo); border: 1px solid var(--linha-forte); border-radius: 12px; padding: 10px 13px;
+}
+.chat-form input:focus { outline: none; border-color: var(--acento); box-shadow: 0 0 0 3px rgba(var(--acento-rgb), .25); }
+.chat-enviar { padding: 10px 16px; border: 0; cursor: pointer; font-family: inherit; font-size: .95rem; min-height: 44px; }
+
+/* Botões flutuantes: pílulas pequenas com texto curto e fácil de ler, para não cobrir o conteúdo */
+/* Botões flutuantes do WhatsApp e do assistente: mesmo tamanho (52px de altura, 190px de largura mínima) */
+.chat-abrir, .wa-flutuante {
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px)); min-height: 52px; min-width: 190px; justify-content: center;
+    gap: 10px; padding: 0 14px; font-size: .95rem; font-weight: 700; line-height: 1.2;
+}
+.chat-abrir { left: 14px; }
+.wa-flutuante { right: 14px; background: #2ad266; color: #133f24; }
+.wa-flutuante:hover { background: #22c05a; }
+.wa-flutuante .wa-icone { width: 24px; height: 24px; fill: #fff; }
+.chat-abrir-icone { width: 24px; height: 24px; }
+.topo-btn { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); left: 14px; width: 48px; height: 48px; }
+.topo-btn svg { width: 22px; height: 22px; }
+/* Celular e tablet (até 1023px): os dois botões flutuantes viram círculos só com o símbolo ("?" e WhatsApp).
+   O "voltar ao topo" sai, para nenhum botão ficar por cima do texto */
+@media (max-width: 1023px) {
+    .topo-btn { display: none; }
+    .chat-painel { width: min(420px, calc(100vw - 32px)); }
+    .chat-abrir, .wa-flutuante { min-width: 0; width: 56px; height: 56px; min-height: 56px; padding: 0; gap: 0; border-radius: 50%; }
+    .chat-abrir-texto, .wa-texto { display: none; }
+    .chat-abrir-icone { width: 32px; height: 32px; font-size: 1.15rem; }
+    .wa-flutuante .wa-icone { width: 30px; height: 30px; }
+}
+
+/* ---------- Tablet e desktop ---------- */
+@media (min-width: 720px) {
+    .barra { padding: 6px 24px; }
+    .topo-hero, .secao, .pagina, .rodape { padding-left: 40px; padding-right: 40px; }
+    .pagina .secao { padding-left: 0; padding-right: 0; }
+    .topo-hero { padding-top: 128px; padding-bottom: 64px; }
+}
+@media (min-width: 1024px) {
+    .hamb { display: none; }
+    .barra { justify-content: flex-start; gap: 30px; padding: 6px 40px; }
+    .barra-direita { margin-left: auto; order: 3; }
+    .nav, .js .nav, .nav:target {
+        position: static; order: 2;
+        display: flex; flex-direction: row; gap: 6px;
+        background: none; border: 0; border-radius: 0; box-shadow: none;
+        visibility: visible; opacity: 1; clip-path: none; transition: none;
+    }
+    .nav a {
+        padding: 8px 14px; min-height: 44px; display: inline-flex; align-items: center; border: 0; border-radius: 999px;
+        font-size: .95rem; color: var(--suave);
+    }
+    .nav a:hover { color: var(--acento); background: rgba(var(--acento-rgb), .06); }
+    .nav a[aria-current="page"] { color: var(--acento); background: rgba(var(--acento-rgb), .12); }
+    .topo-hero {
+        min-height: 100vh; min-height: 100svh;
+        padding-top: 104px;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; gap: 56px;
+    }
+    .topo-hero, .secao, .pagina, .rodape { padding-left: 60px; padding-right: 60px; }
+    .pagina .secao { padding-left: 0; padding-right: 0; }
+    .secao { padding-top: 64px; padding-bottom: 64px; }
+}
+/* Notebook pequeno (1024 a 1199px): espaços menores, para as 6 opções do menu caberem ao lado do botão */
+@media (min-width: 1024px) and (max-width: 1199px) {
+    .barra { gap: 16px; }
+    .nav a { padding: 8px 10px; }
+}
+
+/* =========================================================
+   Movimento
+   Regra geral: o conteúdo está visível no HTML. O JavaScript só marca como
+   "aguarda" as seções que ainda estão fora da tela; ao entrarem, recebem
+   "visivel" e animam uma vez. Sem JavaScript, nada fica escondido.
+   Movimento assinatura: cada seção é uma linha de comando que se "executa":
+   o rótulo é digitado, o cursor pisca duas vezes e some, e o conteúdo aparece.
+   ========================================================= */
+@media (prefers-reduced-motion: no-preference) {
+    /* Jeito 1, "sobe": o conteúdo da seção sobe 16px logo depois do rótulo */
+    .aguarda > :where(:not(.rotulo, .linha-tempo, .etapas, .faq)) {
+        opacity: 0; transform: translate3d(0, var(--desloc), 0);
+    }
+    .aguarda.visivel > :where(:not(.rotulo, .linha-tempo, .etapas, .faq)) {
+        opacity: 1; transform: none;
+        transition: opacity var(--dur-padrao) var(--ease-saida) 160ms, transform var(--dur-padrao) var(--ease-saida) 160ms;
+    }
+
+    /* Jeito 2, "em sequência": listas sobem 8px, uma depois da outra, 40 ms entre itens
+       (main.js limita o índice a 7: o último começa em 0,4 s) */
+    .aguarda :where(.linha-tempo > li, .etapas > li, .faq > details, .campo, .form-contato .btn) {
+        opacity: 0; transform: translate3d(0, 8px, 0);
+    }
+    .aguarda.visivel :where(.linha-tempo > li, .etapas > li, .faq > details, .campo, .form-contato .btn) {
+        opacity: 1; transform: none;
+        transition: opacity var(--dur-padrao) var(--ease-saida) calc(120ms + var(--i, 0) * var(--passo)), transform var(--dur-padrao) var(--ease-saida) calc(120ms + var(--i, 0) * var(--passo));
+    }
+    /* Cartões que entram assim também precisam do hover sem atraso (a regra acima trocaria a lista de transições) */
+    .aguarda.visivel :where(.linha-tempo > li, .etapas > li, .faq > details) {
+        transition: opacity var(--dur-padrao) var(--ease-saida) calc(120ms + var(--i, 0) * var(--passo)), transform var(--dur-padrao) var(--ease-saida) calc(120ms + var(--i, 0) * var(--passo)), var(--t-cartao);
+    }
+    .aguarda.visivel > :where(.vazio) {
+        transition: opacity var(--dur-padrao) var(--ease-saida) 160ms, transform var(--dur-padrao) var(--ease-saida) 160ms, var(--t-cartao);
+    }
+
+
+    /* Entrada do topo: cada parte sobe em sequência curta ao abrir a página.
+       Só CSS, sem esperar o JavaScript: nada pisca, e sem JavaScript tudo termina visível.
+       "backwards" aplica o estado inicial só durante o atraso; ao terminar, o elemento volta ao normal. */
+    .topo-hero .selo,
+    .hero-texto .hero-resumo,
+    .topo-hero .botoes, .hero-nota { animation: hero-sobe var(--dur-lenta) var(--ease-saida) backwards; }
+    /* O título (o maior texto da tela) fica visível desde o primeiro quadro: a entrada só o desliza,
+       sem esconder, para não atrasar a primeira leitura (LCP) em celular lento */
+    .hero-texto h1 { animation: hero-desliza var(--dur-lenta) var(--ease-saida) backwards; }
+    /* O parágrafo é o maior bloco de texto depois do título: também só desliza, sem começar invisível (LCP) */
+    .hero-texto .hero-resumo { animation-name: hero-desliza; animation-delay: 160ms; }
+    .topo-hero .botoes { animation-delay: 300ms; }
+    .hero-nota { animation-delay: 360ms; }
+    .topo-hero .celular-exemplo { animation: hero-celular var(--dur-lenta) var(--ease-saida) 200ms backwards; }
+
+    /* Páginas internas (projetos, serviço, política): a mesma entrada do topo, mais curta.
+       O rótulo "// ..." é digitado, o título se revela e o resto sobe em sequência. */
+    .migalhas, .pagina-topo > .lead, .pagina-topo > .botoes, .pagina-topo > .ajuda, .pagina-topo > .pol-intro {
+        animation: hero-sobe var(--dur-lenta) var(--ease-saida) backwards;
+    }
+    .pagina-topo > .rotulo { animation: digita 480ms steps(18, end) backwards; }
+    .pagina-topo > h1 { animation: hero-desliza var(--dur-lenta) var(--ease-saida) backwards; }
+    .pagina-topo > .ajuda { animation-delay: 160ms; }
+    .pagina-topo > .lead { animation-delay: 180ms; }
+    .pagina-topo > .pol-intro { animation-delay: 220ms; }
+    .pagina-topo > .botoes { animation-delay: 260ms; }
+
+    /* Transição suave entre páginas do site, onde o navegador oferece suporte */
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--dur-rapida); }
+}
+
+@keyframes digita { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes cursor-fim { 0% { opacity: 1; } 33% { opacity: 0; } 66% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes linha-entra { from { opacity: 0; transform: translate3d(0, 6px, 0); } }
+@keyframes trilho { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes trilho-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes hero-sobe { from { opacity: 0; transform: translate3d(0, 18px, 0); } }
+@keyframes hero-desliza { from { transform: translate3d(0, 22px, 0); } }
+@keyframes hero-celular { from { opacity: 0; transform: translate3d(0, 34px, 0) scale(.97); } }
+
+/* Links de texto: o sublinhado chega deslizando no hover e no foco */
+.rodape-grade a, .voltar a, .privacidade-form a, .texto-legal a {
+    text-decoration: underline; text-decoration-thickness: 1px;
+    text-decoration-color: transparent; text-underline-offset: 7px;
+    transition: color var(--dur-micro) var(--ease-padrao), text-decoration-color var(--dur-micro) var(--ease-padrao),
+        text-underline-offset var(--dur-micro) var(--ease-saida);
+}
+.rodape-grade a:hover, .voltar a:hover, .rodape-grade a:focus-visible, .voltar a:focus-visible {
+    text-decoration-color: currentColor; text-underline-offset: 4px;
+}
+/* Textos legais e o aviso do formulário mantêm o sublinhado sempre visível (é o que indica que são links) */
+.privacidade-form a, .texto-legal a { text-decoration-color: currentColor; text-underline-offset: 3px; }
+
+/* Setas dos links andam um pouco para o lado da ação */
+.links-servicos a > span[aria-hidden], .projeto-botao > span[aria-hidden] {
+    display: inline-block; transition: transform var(--dur-micro) var(--ease-saida);
+}
+.links-servicos a:hover > span[aria-hidden], .links-servicos a:focus-visible > span[aria-hidden],
+.projeto-botao:hover > span[aria-hidden], .projeto-botao:focus-visible > span[aria-hidden] { transform: translateX(4px); }
+
+/* Abas ocultas: nada contínuo roda em segundo plano */
+.aba-oculta .selo::before { animation-play-state: paused; }
+
+/* Animações pausadas pelo botão do rodapé: nada se mexe sozinho. As transições curtas de hover e clique
+   continuam, porque só acontecem quando o próprio visitante age. */
+.animacoes-pausadas *, .animacoes-pausadas *::before, .animacoes-pausadas *::after { animation: none !important; }
+/* Rótulos e o comando do contato dependiam da animação de digitação para aparecer */
+.animacoes-pausadas .aguarda .rotulo { clip-path: none !important; }
+
+/* Botão do rodapé: mesmo visual dos links da linha de baixo.
+   Largura fixa com folga sobre o texto maior ("Retomar animações", 17 caracteres na fonte mono): trocar o texto não empurra os vizinhos */
+.pausar-animacoes {
+    display: inline-flex; align-items: center; justify-content: flex-end; min-width: 18ch; min-height: 44px; padding: 0;
+    background: none; border: 0; cursor: pointer;
+    font: inherit; color: var(--acento);
+    text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px;
+    transition: text-decoration-color var(--dur-micro) var(--ease-padrao);
+}
+.pausar-animacoes:hover, .pausar-animacoes:focus-visible { text-decoration-color: currentColor; }
+
+/* Toque (celular): o navegador mantém o "hover" depois do toque; sem mouse, os botões só mudam de cor ao serem pressionados */
+@media (hover: none) {
+    .btn:hover:not(:active) { background-color: transparent; color: inherit; }
+    .btn-sol:hover:not(:active) { background-color: var(--acento); border-color: transparent; color: var(--sobre-acento); }
+    .btn-linha:hover:not(:active) { border-color: var(--linha-forte); }
+}
+/* Movimento reduzido: sem deslocamentos, sem animações contínuas, conteúdo imediato */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .progresso { display: none; }
+}
+
+/* Botão de pausa do carrossel de exemplos, ao lado das bolinhas */
+.ce-pausa {
+    width: 44px; height: 44px; border: 0; background: none; cursor: pointer; color: var(--texto);
+    display: none; place-items: center; border-radius: 10px; flex-shrink: 0;
+}
+.js .ce-pausa { display: grid; }
+.ce-pausa:hover { color: var(--acento); }
+.ce-pausa svg { width: 16px; height: 16px; fill: currentColor; }
+.ce-pausa .i-tocar { display: none; }
+.ce-pausa[aria-pressed="true"] .i-pausar { display: none; }
+.ce-pausa[aria-pressed="true"] .i-tocar { display: block; }
+
+/* TV e telas muito grandes: o site cresce em proporção. Só a partir de 2560px (monitor 4K sem escala ou TV);
+   notebook e desktop comum (até 1920px) ficam no tamanho normal.
+   zoom escala texto, espaços e imagens juntos; em navegador sem suporte, o site fica no tamanho normal.
+   Alturas em vh também são multiplicadas pelo zoom, então são divididas pelo mesmo fator. */
+@media (min-width: 2560px) {
+    html { zoom: 1.25; }
+    .topo-hero { min-height: calc(100svh / 1.25); }
+    .chat-painel { max-height: min(calc(74dvh / 1.25), 640px); }
+}
+@media (min-width: 3200px) {
+    html { zoom: 1.5; }
+    .topo-hero { min-height: calc(100svh / 1.5); }
+    .chat-painel { max-height: min(calc(74dvh / 1.5), 640px); }
+}
+@media (min-width: 3840px) {
+    html { zoom: 1.75; }
+    .topo-hero { min-height: calc(100svh / 1.75); }
+    .chat-painel { max-height: min(calc(74dvh / 1.75), 640px); }
+}
+
+/* ---------- Telas grandes (1600 a 2559px): mesmo método da TV acima, em passos menores ---------- */
+@media (min-width: 1600px) {
+    html { zoom: 1.1; }
+    .topo-hero { min-height: calc(100svh / 1.1); }
+    .chat-painel { max-height: min(calc(74dvh / 1.1), 640px); }
+}
+@media (min-width: 1900px) {
+    html { zoom: 1.15; }
+    .topo-hero { min-height: calc(100svh / 1.15); }
+    .chat-painel { max-height: min(calc(74dvh / 1.15), 640px); }
+}
+/* Os blocos de 2560px para cima (acima) vêm antes e perdem; repete aqui para vencerem */
+@media (min-width: 2560px) { html { zoom: 1.25; } .topo-hero { min-height: calc(100svh / 1.25); } .chat-painel { max-height: min(calc(74dvh / 1.25), 640px); } }
+@media (min-width: 3200px) { html { zoom: 1.5; } .topo-hero { min-height: calc(100svh / 1.5); } .chat-painel { max-height: min(calc(74dvh / 1.5), 640px); } }
+@media (min-width: 3840px) { html { zoom: 1.75; } .topo-hero { min-height: calc(100svh / 1.75); } .chat-painel { max-height: min(calc(74dvh / 1.75), 640px); } }
+/* Menu alinhado com as bordas do conteúdo */
+@media (min-width: 1240px) {
+    .barra { padding-left: max(40px, calc((100% - var(--largura)) / 2 + 60px)); padding-right: max(40px, calc((100% - var(--largura)) / 2 + 60px)); }
+}
+
+/* =========================================================
+   v2 "Luz de poste": cyberpunk com conteúdo real.
+   Regras: neon chapado (sem brilho nem degradê), fonte de terminal só onde é terminal,
+   tudo o que se mexe para com "menos movimento" e com o botão "Pausar animações".
+   ========================================================= */
+
+/* ---------- Letreiro de LED (acima do topo) ---------- */
+.letreiro {
+    position: relative; z-index: 2; margin-top: 60px;
+    background: var(--tinta); color: var(--acento); overflow: hidden; white-space: nowrap;
+    font-family: var(--f-mono); font-size: .85rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+    border-block: 1px solid rgba(var(--acento-rgb), .25);
+}
+.letreiro-faixa { display: inline-flex; padding: 9px 0; animation: letreiro 60s linear infinite; }
+.letreiro-item { padding: 0 22px; }
+.letreiro:hover .letreiro-faixa, .letreiro:focus-within .letreiro-faixa, .letreiro:active .letreiro-faixa { animation-play-state: paused; }
+.letreiro-item::after { content: '━━'; margin-left: 44px; color: rgba(var(--acento-rgb), .45); }
+@keyframes letreiro { to { transform: translateX(-50%); } }
+
+/* ---------- Topo: título enorme e celular holográfico ---------- */
+.topo-hero { position: relative; padding-top: 40px; }
+.hero-texto h1 { font-size: clamp(2.6rem, 9.6vw, 5.2rem); font-weight: 900; line-height: .95; letter-spacing: -.045em; }
+.hero-texto .hero-resumo { color: var(--texto); font-size: clamp(1.1rem, 3.4vw, 1.3rem); max-width: 34ch; }
+.hero-extra { display: block; margin-top: 10px; color: var(--ciano); }
+.hero-nota li::before { background: var(--ciano); border-radius: 0; }
+@media (min-width: 1024px) {
+    .topo-hero { min-height: calc(100svh - 100px); max-width: 1320px; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); }
+    .nav a { white-space: nowrap; padding: 8px 9px; }
+    .barra { gap: 16px; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+    .barra { gap: 10px; }
+    .nav { gap: 0; }
+    .nav a { padding: 8px 7px; font-size: .9rem; }
+}
+
+/* Botões: cantos retos, cor chapada */
+.btn { border-radius: 0; }
+.btn-sol:hover { background-color: var(--acento-forte); border-color: var(--acento-forte); color: var(--sobre-acento); }
+.btn-linha:hover { background: transparent; color: var(--acento); }
+.btn-tinta { background: var(--fundo); color: var(--texto); }
+.btn-tinta:hover { background: #000; color: var(--texto); border-color: #000; }
+.btn-texto { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.btn-texto:hover { text-decoration-thickness: 3px; }
+
+/* Celular holográfico: o mesmo carrossel, inclinado, com contorno ciano */
+@media (min-width: 1024px) {
+    .celular-exemplo .ce-moldura { transform: perspective(1100px) rotateY(-14deg) rotateX(3deg); }
+    /* Espessura: com o giro, a lateral direita fica de frente para quem olha. Sombras duras empilhadas seguem o canto
+       arredondado e viram a "parede" de titânio (clara perto da frente, escura no fundo); depois vêm as sombras no chão. */
+    .ce-iphone {
+        box-shadow:
+            inset 0 0 0 calc(.8 * var(--u)) rgba(255, 255, 255, .07),
+            calc(1 * var(--u)) 0 0 #8d8a85, calc(2 * var(--u)) 0 0 #77746f, calc(3 * var(--u)) 0 0 #64625e,
+            calc(4 * var(--u)) 0 0 #55534f, calc(5 * var(--u)) 0 0 #4a4946, calc(6 * var(--u)) 0 0 #403f3c,
+            calc(7 * var(--u)) 0 0 #363533, calc(8 * var(--u)) calc(.5 * var(--u)) 0 #2a2928,
+            calc(22 * var(--u)) calc(30 * var(--u)) calc(46 * var(--u)) calc(-10 * var(--u)) rgba(0, 0, 0, .55),
+            calc(40 * var(--u)) calc(70 * var(--u)) calc(70 * var(--u)) calc(-36 * var(--u)) rgba(0, 0, 0, .35);
+    }
+    /* O botão de ligar fica na lateral visível: sai da parede, mais grosso */
+    .ce-iphone::after { right: calc(-11.5 * var(--u)); width: calc(4 * var(--u)); }
+}
+/* Botões com volume: face clara no meio, bordas escuras e um filete de luz (antes eram um traço de 2 px) */
+.ce-iphone::before, .ce-iphone::after {
+    width: calc(3.4 * var(--u));
+    background: linear-gradient(90deg, #2c2b29 0%, #a9a6a0 38%, #d8d5cf 50%, #8f8c87 64%, #3a3937 100%);
+    box-shadow: 0 0 0 calc(.4 * var(--u)) rgba(0, 0, 0, .35);
+}
+.ce-iphone::before { left: calc(-5.8 * var(--u)); }
+.ce-iphone::after { right: calc(-5.8 * var(--u)); }
+/* Holograma: o contorno ciano brilha e fica um pouco atrás do aparelho, em vez de parecer um adesivo no mesmo plano */
+.ce-moldura::before {
+    content: ''; position: absolute; inset: calc(-9 * var(--u)) calc(-12 * var(--u)) calc(-9 * var(--u)) calc(-6 * var(--u)); z-index: -1;
+    border: 2px solid var(--ciano); border-radius: calc(50 * var(--u)); pointer-events: none;
+    box-shadow: 0 0 calc(18 * var(--u)) rgba(var(--ciano-rgb), .35), inset 0 0 calc(18 * var(--u)) rgba(var(--ciano-rgb), .18);
+}
+/* Vidro: só um reflexo diagonal leve, sem linhas por cima da tela */
+.ce-tela::after {
+    content: ''; position: absolute; inset: 0; z-index: 6; pointer-events: none; border-radius: inherit;
+    background:
+        linear-gradient(118deg, transparent 0 calc(var(--brilho, 18%) - 18%), rgba(255, 255, 255, .06) var(--brilho, 18%), transparent calc(var(--brilho, 18%) + 22%));
+}
+/* O reflexo anda pelo vidro conforme a página rola (só CSS, só onde o navegador suporta, nunca com menos movimento) */
+@property --brilho { syntax: '<percentage>'; inherits: false; initial-value: 18%; }
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        html:not(.animacoes-pausadas) .ce-tela::after { animation: ce-brilho linear both; animation-timeline: view(); }
+    }
+    @keyframes ce-brilho { from { --brilho: -10%; } to { --brilho: 120%; } }
+}
+
+/* ---------- Glitch do título: 3 pulsos ao abrir, nunca mais de 3 por segundo ---------- */
+@media (prefers-reduced-motion: no-preference) {
+    html:not(.animacoes-pausadas) .hero-texto h1.glitch { animation: glitch 1s steps(1) 3; }
+}
+/* Título que se reveza: o novo final sobe como na abertura e dá um pulso de glitch */
+.hero-texto .troca { display: grid; }
+.troca > span { grid-area: 1 / 1; visibility: hidden; }
+.troca > .ativo { visibility: visible; }
+@media (prefers-reduced-motion: no-preference) {
+    html:not(.animacoes-pausadas) .troca > .entra { animation: hero-sobe var(--dur-lenta) var(--ease-saida) backwards, glitch .6s steps(1) var(--dur-lenta); }
+}
+@keyframes glitch {
+    0%, 30%, 100% { text-shadow: none; transform: none; clip-path: none; }
+    10% { text-shadow: 4px 0 var(--ciano), -4px 0 var(--acento); transform: translateX(-3px); }
+    20% { text-shadow: -3px 0 var(--ciano), 3px 0 var(--acento); clip-path: inset(28% 0 38% 0); }
+}
+
+/* ---------- Boot (1ª visita): tela de terminal por 1,5 s; some sozinha mesmo sem JavaScript ---------- */
+html.boot body[data-boot]::before {
+    content: attr(data-boot); /* texto editável no painel (boot_linhas) */
+    white-space: pre; position: fixed; inset: 0; z-index: 200;
+    display: grid; place-content: center; padding: 24px;
+    background: var(--tinta); color: var(--acento); font: 600 clamp(.85rem, 2.6vw, 1.05rem)/1.9 var(--f-mono);
+    animation: boot-sai .7s steps(1) forwards; /* curto: não pode roubar os 5 segundos de quem chega */
+}
+@keyframes boot-sai { 0%, 99% { opacity: 1; visibility: visible; } 100% { opacity: 0; visibility: hidden; } }
+html.boot-saindo body[data-boot]::before { animation: none; opacity: 0; visibility: hidden; }
+
+/* ---------- Camadas: blocos inteiros de cor que se empilham ao rolar ---------- */
+.camadas { position: relative; }
+.camada {
+    display: grid; gap: var(--esp-6); align-items: center;
+    grid-template-columns: minmax(0, 1fr); /* no celular, a tabela do painel não estica a coluna além da tela */
+    /* % (e não vw): em telas grandes o site usa zoom, e vw não acompanha o zoom */
+    padding: 72px max(16px, calc((100% - var(--largura)) / 2 + 16px));
+}
+.camada-web { background: var(--acento); color: var(--sobre-acento); }
+.camada-games { background: var(--texto); color: var(--fundo); }
+.camada-software { background: var(--ciano); color: #00161b; }
+.camada-texto { container-type: inline-size; }
+/* Tamanho pela largura da própria coluna (cqi): a palavra mais longa ("Software") nunca passa da coluna */
+.camada h3 { font-size: clamp(2.6rem, 19cqi, 7.5rem); font-weight: 900; line-height: .9; letter-spacing: -.05em; margin-bottom: var(--esp-4); }
+.camada-texto > p { font-size: clamp(1.05rem, 2.6vw, 1.25rem); max-width: 40ch; }
+.camada-rot { font: 600 .95rem var(--f-mono); margin-bottom: var(--esp-3); }
+.camada-itens { display: grid; gap: 6px; margin-top: var(--esp-4); font-weight: 700; }
+.camada-itens li { padding-left: 22px; position: relative; }
+.camada-itens li::before { content: ''; position: absolute; left: 0; top: .6em; width: 10px; height: 10px; background: currentColor; }
+.camada :focus-visible { outline-color: var(--fundo); } /* escuro nas três cores de fundo (laranja, ciano e claro) */
+.camada .btn-tinta { color: var(--texto); }
+@media (min-width: 1024px) {
+    .camada { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: min(100svh, 760px); padding-block: 112px; }
+    /* Cada camada fica presa no topo e a próxima desliza por cima dela */
+    .camada { position: sticky; top: 0; }
+    /* Sombra da camada que vai ficando para trás (o GSAP muda --sombra ao rolar) */
+    .camada::after { content: ''; position: absolute; inset: 0; background: #000; opacity: var(--sombra, 0); pointer-events: none; }
+}
+/* Três telas de sites reais, em leque */
+.web-telas { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; align-items: center; min-height: 340px; }
+.web-legenda { flex-basis: 100%; margin-top: var(--esp-6); text-align: center; font-size: .85rem; font-weight: 600; }
+/* Três iPhones (mesmo aparelho do topo, de frente e sem navegador). --u = 1/270 da largura de cada um */
+.web-fone { width: min(30%, 210px); container-type: inline-size; }
+.web-fone > .ce-iphone { --u: .7px; }
+@supports (width: 1cqw) { .web-fone > .ce-iphone { --u: calc(100cqw / 270); } }
+.web-fone > .ce-iphone { box-shadow: inset 0 0 0 calc(.8 * var(--u)) rgba(255, 255, 255, .07), 0 calc(18 * var(--u)) calc(36 * var(--u)) calc(-12 * var(--u)) rgba(0, 0, 0, .5); }
+.web-fone > .ce-iphone::after { right: calc(-5.8 * var(--u)); width: calc(3.4 * var(--u)); }
+.fone-tela { --ce-chrome: #2f3236; --ce-chrome-campo: #5a5e64; position: relative; aspect-ratio: 393 / 852; overflow: hidden; isolation: isolate; border-radius: calc(36 * var(--u)); background: var(--ce-chrome); }
+.fone-pagina { position: absolute; inset: calc(70 * var(--u)) 0 calc(44 * var(--u)); overflow: hidden; }
+.fone-pagina img { display: block; width: 100%; height: auto; }
+.fone-tela .ce-rodape > .ce-i-fraco { opacity: .38; }
+.fone-tela::after { content: ''; position: absolute; z-index: 4; bottom: calc(6 * var(--u)); left: 50%; width: calc(94 * var(--u)); height: calc(4 * var(--u)); margin-left: calc(-47 * var(--u)); border-radius: 99px; background: #fff; }
+.web-fone:nth-child(1) { transform: rotate(-7deg) translate(18%, 6%); }
+.web-fone:nth-child(2) { position: relative; z-index: 1; width: min(36%, 250px); }
+.web-fone:nth-child(3) { transform: rotate(7deg) translate(-18%, 6%); }
+
+/* Imagem do Jogo Exemplo */
+.jogo { position: relative; aspect-ratio: 16 / 10; background: var(--tinta); overflow: hidden; }
+.jogo-capa { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* Painel do Sistema Exemplo (fragmento de interface: tem as próprias linhas) */
+.painel { margin: 0; background: #fff; color: #111; padding: 18px; border: 2px solid var(--fundo); font-size: .95rem; }
+.painel-topo { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+.painel-topo span { color: #555; font-size: .85rem; }
+.painel-numeros { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+.painel-numeros p { background: #f1f0ec; padding: 10px; }
+.painel-numeros span { display: block; font-size: 1.8rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.painel-numeros p:nth-child(2) span { color: #b54700; }
+.painel-numeros small { color: #555; font-size: .8rem; }
+.painel-barras { display: flex; align-items: flex-end; gap: 8px; height: 110px; margin-bottom: 16px; }
+.painel-barras span { flex: 1; height: 30%; background: var(--fundo); position: relative; transform-origin: bottom; }
+.painel-barras span:nth-child(2) { height: 50%; }
+.painel-barras span:nth-child(3), .painel-barras span:nth-child(7) { height: 40%; }
+.painel-barras span:nth-child(4) { height: 70%; }
+.painel-barras span:nth-child(5) { height: 60%; }
+.painel-barras span:nth-child(6) { height: 90%; background: #b54700; }
+.painel-barras i { position: absolute; bottom: -20px; left: 0; right: 0; text-align: center; font-style: normal; font-size: .72rem; color: #555; }
+.painel-tabela { width: 100%; border-collapse: collapse; margin-top: 26px; font-size: .9rem; }
+.painel-tabela th { text-align: left; font-weight: 600; color: #555; padding: 6px 4px; border-bottom: 1px solid #ddd; }
+.painel-tabela td { padding: 8px 4px; border-bottom: 1px solid #eee; }
+.et { padding: 2px 8px; font-size: .8rem; font-weight: 700; }
+.et-quente { background: #ffe1cc; color: #8a3200; }
+.et-morno { background: #fff2c2; color: #6b5200; }
+.et-frio { background: #d8f6ff; color: #00566b; }
+.painel figcaption { margin-top: 12px; color: #555; font-size: .8rem; }
+
+/* ---------- Terminal: preto, borda ciano ---------- */
+
+/* ---------- Seções escuras: títulos maiores ---------- */
+.secao h2 { font-size: clamp(2rem, 5.4vw, 3.6rem); font-weight: 900; letter-spacing: -.035em; line-height: 1; }
+.lead { color: var(--texto); }
+
+/* ---------- Manifesto ---------- */
+
+/* ---------- Projetos: filtro e cartões ---------- */
+.filtro[hidden] { display: none; }
+.filtro { display: flex; flex-wrap: wrap; gap: 8px; margin: var(--esp-5) 0 var(--esp-4); }
+.filtro button {
+    min-height: 44px; padding: 8px 14px; border: 2px solid var(--linha-forte); border-radius: 0; cursor: pointer;
+    background: transparent; color: var(--texto); font: 700 .95rem var(--f-corpo);
+}
+.filtro button:hover { border-color: var(--ciano); }
+.filtro button[aria-pressed="true"] { background: var(--acento); border-color: var(--acento); color: var(--sobre-acento); } /* mesmo "selecionado" dos ramos */
+.projeto[hidden] { display: none !important; }
+.projeto { --mx: 50%; --my: 50%; position: relative; }
+/* Brilho que segue o mouse (só um contorno de luz, sem sombra) */
+.projeto::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+    background: radial-gradient(240px circle at var(--mx) var(--my), rgba(var(--ciano-rgb), .16), transparent 70%);
+    transition: opacity var(--dur-rapida) var(--ease-padrao);
+}
+.projeto:hover::after { opacity: 1; }
+.projeto .tipo { color: var(--ciano); }
+
+/* ---------- Contato: "transmissão criptografada" ---------- */
+.canal { display: flex; align-items: center; gap: 10px; margin-top: var(--esp-5); color: var(--ciano); font: 600 .9rem var(--f-mono); }
+.canal-luz { width: 10px; height: 10px; background: var(--ciano); }
+.form-contato { border-left: 2px solid var(--ciano); padding-left: 18px; }
+.form-contato input, .form-contato textarea { background: var(--tinta); color: var(--texto); border-radius: 0; }
+.form-contato input::placeholder, .form-contato textarea::placeholder, .chat-form input::placeholder { color: var(--suave); opacity: 1; }
+
+/* Efeito "matrix" do terminal (easter egg): chuva de letras por 6 s, atrás de tudo */
+.chuva { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .85; }
+
+/* ---------- Menos movimento ou animações pausadas: tudo parado e bonito ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .letreiro-faixa { animation: none; }
+    html.boot body[data-boot]::before { display: none; }
+    .camada { position: relative; }
+}
+html.animacoes-pausadas .letreiro-faixa { animation-play-state: paused; }
+html.animacoes-pausadas .camada { position: relative; }
+
+/* Legenda do celular: deixa claro que os sites do carrossel são exemplos */
+.ce-legenda { white-space: nowrap; margin-top: -10px; color: var(--suave); font-size: .85rem; text-align: center; }
+@media (max-width: 719px) { .filtro { gap: 6px; } .filtro button { padding: 8px 12px; } }
+
+/* Cantos retos em todo o site (mesma linguagem dos botões da v2).
+   Ficam redondos só o que imita objetos reais: o celular, as bolinhas do carrossel e os botões flutuantes. */
+.pular, .hamb, .btn-topo, .seg-botao, .resultado, .projeto, .projeto-dominio,
+.vazio, .depoimento, .link-assistente, .quem-responde, .aviso, .links-servicos a, .modelo, .rodape-cta,
+.chat-painel, .chat-form input, .autor-foto img { border-radius: 0; }
+@media (min-width: 1024px) { .nav a { border-radius: 0; } }
+
+/* Telas grandes com zoom (ver o bloco de zoom acima): a altura do topo v2 também é dividida pelo zoom */
+@media (min-width: 1600px) { .topo-hero { min-height: calc(100svh / 1.1 - 100px); } }
+@media (min-width: 1900px) { .topo-hero { min-height: calc(100svh / 1.15 - 100px); } }
+@media (min-width: 2560px) { .topo-hero { min-height: calc(100svh / 1.25 - 100px); } }
+@media (min-width: 3200px) { .topo-hero { min-height: calc(100svh / 1.5 - 100px); } }
+@media (min-width: 3840px) { .topo-hero { min-height: calc(100svh / 1.75 - 100px); } }
+
+/* Revisão 2: legenda do celular com fundo próprio, foco nos botões de opção, botão do assistente secundário */
+.ce-legenda { background: var(--fundo); padding: 2px 8px; width: fit-content; margin-inline: auto; position: relative; }
+.form-contato input[type="radio"]:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
+.link-assistente { background: transparent; color: var(--acento); border: 2px solid var(--acento); }
+.link-assistente:hover { background: var(--acento); color: var(--sobre-acento); }
+.contato-wa { margin-top: var(--esp-5); }
+.contato-form-intro { margin-top: var(--esp-5); color: var(--suave); }
+.camada .btn-tinta-linha { background: transparent; color: inherit; border: 2px solid currentColor; }
+.camada .btn-tinta-linha:hover { background: var(--fundo); color: var(--texto); border-color: var(--fundo); }
+
+/* Revisão 3 */
+.form-contato .btn-linha { background: transparent; color: var(--texto); border: 2px solid var(--linha-forte); }
+.form-contato .btn-linha:hover { border-color: var(--acento); color: var(--acento); background: transparent; }
+.btn-texto { gap: .3em; }
+.camada { scroll-margin-top: 0; }
+
+/* Botões flutuantes: só o ícone enquanto a margem lateral for menor que eles (até 1860px),
+   para nunca cobrirem o conteúdo. O nome continua no aria-label (leitores de tela) */
+@media (min-width: 1024px) and (max-width: 1859px) {
+    .chat-abrir, .wa-flutuante { min-width: 0; width: 56px; height: 56px; min-height: 56px; padding: 0; gap: 0; border-radius: 50%; justify-content: center; }
+    .chat-abrir-texto, .wa-texto { display: none; }
+    .chat-abrir-icone { width: 32px; height: 32px; font-size: 1.15rem; }
+}
+
+/* Auditoria final: uma só margem esquerda para tudo (menu, topo, camadas, seções e rodapé).
+   As seções normais têm largura máxima var(--largura) e 60px de respiro (40px no tablet); o resto segue a mesma conta */
+@media (min-width: 720px) and (max-width: 1023px) {
+    .camada { padding-inline: 40px; }
+}
+@media (min-width: 1024px) {
+    .topo-hero { max-width: var(--largura); }
+    .camada { padding-inline: max(60px, calc((100% - var(--largura)) / 2 + 60px)); }
+    .rodape-grade, .rodape-base, .rodape-cta { max-width: calc(var(--largura) - 120px); }
+    .celular-exemplo { justify-self: end; }
+}
+/* Telas grandes com zoom: o celular do topo também cabe na altura da tela */
+@media (min-width: 1600px) { .celular-exemplo { --ce-largura: clamp(230px, (100svh / 1.1 - 245px) * .476, 330px); } }
+@media (min-width: 1900px) { .celular-exemplo { --ce-largura: clamp(230px, (100svh / 1.15 - 245px) * .476, 330px); } }
+@media (min-width: 2560px) { .celular-exemplo { --ce-largura: clamp(230px, (100svh / 1.25 - 245px) * .476, 330px); } }
+/* Foco visível nos botões flutuantes sobre qualquer cor de fundo (inclusive a camada laranja) */
+.wa-flutuante:focus-visible, .chat-abrir:focus-visible, .topo-btn:focus-visible { outline: 2px solid #000; box-shadow: 0 0 0 4px var(--acento); }
+/* Capa do jogo: sem cortar o painel do Jogo Exemplo nas laterais */
+.jogo-capa { object-fit: contain; background: var(--tinta); }
+/* Menu aberto no celular: fundo escurecido atrás dele */
+.js .nav.aberto::after { content: ''; position: fixed; inset: 0; z-index: -1; background: rgba(0, 0, 0, .6); }
+
+/* ---------- Jogos e sistemas dentro das seções de site: aparecem, mas em ciano e depois dos itens de site ---------- */
+.outras-frentes { max-width: var(--medida); margin: var(--esp-4) 0; padding-left: 12px; border-left: 3px solid var(--ciano); color: var(--suave); font-size: .95rem; }
+
+/* ---------- Assistente em modo terminal: mesmo cérebro do terminal da página, com cara de janela de terminal ---------- */
+.chat-abrir-icone { font-family: var(--f-mono); font-size: 1.15rem; font-weight: 700; }
+.chat-painel { background: var(--tinta); border-color: rgba(var(--ciano-rgb), .45); box-shadow: 0 0 0 1px rgba(var(--ciano-rgb), .12), 0 24px 50px -20px rgba(0, 0, 0, .7); }
+.chat-cabeca { gap: 10px; background: var(--painel); }
+/* Três luzes de janela (enfeite) antes do título */
+.chat-cabeca::before { content: ''; flex: none; width: 34px; height: 10px; background: radial-gradient(circle at 5px 5px, var(--acento) 4px, transparent 4.5px), radial-gradient(circle at 17px 5px, var(--ciano) 4px, transparent 4.5px), radial-gradient(circle at 29px 5px, var(--suave) 4px, transparent 4.5px); }
+.chat-cabeca strong { margin-right: auto; font-size: .98rem; }
+.chat-caminho { font: .78rem var(--f-mono); color: var(--suave); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.chat-painel { container-type: inline-size; }
+.chat-cabeca strong { white-space: nowrap; }
+/* Painel estreito (telas médias): o caminho decorativo sai para o título caber numa linha */
+@container (max-width: 399px) { .chat-caminho { display: none; } }
+.chat-msgs { font-family: var(--f-mono); gap: 12px; }
+.chat-bolha { max-width: 100%; padding: 0; border-radius: 0; background: none; font-size: .9rem; line-height: 1.6; }
+.chat-bot { color: var(--texto); background: none; }
+.chat-usuario { justify-self: start; background: none; color: var(--acento); font-weight: 600; }
+.chat-usuario p::before { content: 'visitante@site:~$ '; color: var(--ciano); font-weight: 400; }
+.chat-digitando::after { content: '▋'; margin-left: 2px; color: var(--acento); }
+.chat-link { color: var(--ciano); font-family: var(--f-corpo); }
+.chat-atalhos { display: flex; flex-wrap: wrap; gap: 8px; }
+.chat-atalho {
+    min-height: 40px; padding: 6px 12px; cursor: pointer;
+    font: 600 .85rem var(--f-mono); color: var(--acento); background: transparent; border: 1px solid rgba(var(--acento-rgb), .55);
+}
+.chat-atalho:hover { background: rgba(var(--acento-rgb), .12); }
+.chat-atalho:focus-visible { outline: 2px solid var(--ciano); outline-offset: 2px; }
+.chat-form { position: relative; align-items: center; background: var(--painel); }
+.chat-form::before { content: '$'; flex: none; font: 700 1rem var(--f-mono); color: var(--ciano); }
+.chat-form input { font-family: var(--f-mono); font-size: .95rem; background: transparent; border-color: transparent; padding-left: 4px; }
+.chat-form input:focus { border-color: transparent; box-shadow: none; }
+.chat-form:focus-within { box-shadow: inset 0 0 0 2px rgba(var(--acento-rgb), .6); }
+
+/* ---------- Segunda análise: um padrão só ---------- */
+/* Botões flutuantes: cantos retos como o resto do site, os dois no canto direito (o de dúvidas em cima do WhatsApp).
+   O canto esquerdo fica livre e nada cobre o texto dos dois lados. "Voltar ao topo" vai para o canto esquerdo, embaixo. */
+.chat-abrir, .wa-flutuante, .topo-btn { border-radius: 0 !important; }
+/* Canto esquerdo: o assistente embaixo e a seta de voltar ao topo em cima dele; o WhatsApp fica sozinho à direita */
+.chat-abrir { left: 14px; right: auto; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+/* Enquanto os dois são só ícone (até 1859px): lado a lado, ocupando uma faixa só de 56px no pé da tela */
+.chat-abrir-icone { border-radius: 0; }
+.topo-btn { left: 14px; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+@media (min-width: 720px) { .chat-painel { left: 16px; right: auto; } }
+/* Links "Ver detalhes": o mesmo traço sublinhado dos outros links de texto do site */
+.mais-servico { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.mais-servico:hover { text-decoration-thickness: 3px; }
+/* Cantos que sobraram arredondados da versão antiga */
+.projeto:only-child, .projeto:only-child .projeto-barra, .projeto:only-child .tipo, .links-servicos a,
+.campo input, .campo textarea, .campo select, .form-contato input, .form-contato textarea { border-radius: 0; }
+
+/* Contato em duas colunas a partir de 1024px: quem responde e WhatsApp à esquerda, formulário à direita (antes: uma coluna de 620px e a metade direita vazia) */
+.contato-lado, .contato-form-col { min-width: 0; }
+.contato-email { margin-top: var(--esp-3); }
+@media (min-width: 1024px) {
+    .contato { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: start; }
+    .contato-form-col .contato-form-intro { margin-top: 0; }
+    .contato-form-col .form-contato, .contato-form-col .privacidade-form { max-width: none; }
+    /* A coluna de quem responde acompanha a rolagem ao lado do formulário (só se a tela for alta o bastante para ela caber) */
+    @media (min-height: 640px) { .contato-lado { position: sticky; top: 96px; } }
+}
+
+/* Páginas de serviço: rótulo e cor da frente (como nas camadas da home) e títulos internos menores que o da página */
+.pagina-rot { font: 600 .95rem var(--f-mono); color: var(--acento); }
+.frente-jogos .pagina-rot { color: var(--ciano); }
+.frente-sistemas .pagina-rot { color: var(--texto); }
+.pagina-topo[class*="frente-"] { border-top: 4px solid var(--acento); padding-top: var(--esp-5); }
+.pagina-topo.frente-jogos { border-top-color: var(--ciano); }
+.pagina-topo.frente-sistemas { border-top-color: var(--texto); }
+.pagina .detalhe-pagina h2 { font-size: clamp(1.35rem, 2.4vw, 1.75rem); margin: var(--esp-6) 0 var(--esp-3); }
+.pagina .detalhe-pagina h2:first-child { margin-top: 0; }
+
+/* Quem faz: a frase de privacidade que antes era a seção do manifesto */
+.sobre-manifesto { margin-top: var(--esp-5); padding-left: 12px; border-left: 3px solid var(--ciano); color: var(--suave); max-width: var(--medida); }
+.sobre-manifesto .btn-texto { min-height: 44px; color: var(--acento); }
+
+/* Serviços: as partes de todo site, numa lista curta abaixo das 3 ofertas (cada nome leva à página do serviço) */
+.partes-site { margin-top: var(--esp-6); max-width: var(--medida); }
+.contratar-bloco { margin-top: var(--esp-8); scroll-margin-top: 96px; }
+.contratar-titulo { font-size: clamp(1.5rem, 4vw, 2rem); margin-bottom: var(--esp-3); }
+.partes-site h3 { font-size: 1.2rem; margin-bottom: var(--esp-3); }
+.partes-site ul { display: grid; gap: 2px; }
+.partes-site li { display: grid; gap: 2px; padding: 12px 0; border-bottom: 1px solid var(--linha); }
+.partes-site a { width: fit-content; color: var(--texto); font-weight: 700; text-decoration: underline; text-decoration-color: rgba(var(--acento-rgb), .6); text-underline-offset: 4px; text-decoration-thickness: 2px; min-height: 32px; display: inline-flex; align-items: center; }
+.partes-site a:hover { color: var(--acento); }
+.partes-site span { color: var(--suave); font-size: .95rem; }
+
+/* Página de serviço: projeto de exemplo (imagem + texto lado a lado no computador) */
+.serv-prova { display: grid; gap: var(--esp-4); padding: var(--esp-4); background: var(--painel); border: 1px solid var(--linha); }
+.serv-prova img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.serv-prova h3 { font-size: 1.2rem; margin-bottom: 6px; }
+@media (min-width: 720px) { .serv-prova { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; } }
+
+/* Celular: o botão "Pausar animações" fica alinhado à esquerda como o resto do rodapé */
+@media (max-width: 719px) { .pausar-animacoes { justify-content: flex-start; } }
+
+/* ---------- Revisão por aparelho (celular, tablet, desktop, TV) ---------- */
+/* Menu do celular: rola por dentro quando não cabe (celular deitado: 375px de altura) */
+@media (max-width: 1023px) { .nav { max-height: calc(100dvh - 56px); overflow-y: auto; overscroll-behavior: contain; } }
+/* Assistente: a área das mensagens encolhe em tela baixa, para o campo de digitar nunca sumir */
+.chat-msgs { min-height: min(220px, 25dvh); }
+/* iPhone dá zoom sozinho em campo com letra menor que 16px */
+.chat-form input, .form-contato input, .form-contato textarea { font-size: max(16px, 1rem); }
+.chat-atalho { min-height: 44px; }
+.rodape-grade a { min-height: 44px; }
+@media (max-width: 719px) { .chat-aberto .wa-flutuante { display: none; } }
+/* Painel Sistema Exemplo em celular estreito: os 4 números cabem na caixa */
+@media (max-width: 419px) {
+    .painel-numeros { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .painel-numeros p { padding: 8px 6px; }
+    .painel-numeros span { font-size: 1.4rem; }
+    .painel-numeros small { overflow-wrap: anywhere; }
+}
+.painel figcaption { font-size: .875rem; }
+@media (max-width: 719px) { .btn-topo { font-size: .875rem; } }
+/* Celular deitado: o celular de exemplo do topo cabe na altura da tela */
+@media (max-height: 500px) and (orientation: landscape) { .celular-exemplo { --ce-largura: 150px; } }
+/* Projeto sem barra de navegador (Sistema Exemplo): a imagem ocupa a caixa toda, sem faixa vazia embaixo */
+.projeto-imagem:not(:has(.projeto-barra)) img { height: 100%; }
+/* Capa do jogo na proporção da imagem (16:9): sem faixa preta embaixo */
+.jogo { aspect-ratio: 16 / 9; }
+/* Página de serviço: imagem do projeto inteira (os painéis do Jogo Exemplo não são cortados) */
+.serv-prova img { object-fit: contain; background: var(--tinta); }
+/* Mesmo tamanho para todos os títulos dentro da página de serviço */
+.pagina #t-outros { font-size: clamp(1.35rem, 2.4vw, 1.75rem); }
+/* Letreiro parado (menos movimento ou pausado): começa alinhado ao conteúdo e some suave na borda, sem cortar palavra seca */
+@media (prefers-reduced-motion: reduce) {
+    .letreiro-faixa { padding-left: max(16px, calc((100% - var(--largura)) / 2 + 16px)); }
+    .letreiro { -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent); mask-image: linear-gradient(90deg, #000 80%, transparent); }
+}
+
+/* Computador: menos respiro em cima e embaixo do topo, para o celular maior caber na tela */
+@media (min-width: 1024px) { .topo-hero { padding-top: 32px; padding-bottom: 20px; } }
+
+/* TV HD e telas baixas (1280×720): celular um pouco menor, para a legenda embaixo dele aparecer inteira */
+@media (min-width: 1024px) and (max-width: 1599px) and (min-height: 700px) and (max-height: 740px) { .celular-exemplo { --ce-largura: 220px; } }
