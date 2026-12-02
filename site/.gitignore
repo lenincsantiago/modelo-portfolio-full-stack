@@ -1,0 +1,9 @@
+# Backups e dados gerados pelo site (segredo.json é privado)
+*.bak*
+data/*.lock
+data/eventos.json
+data/sal.json
+data/tentativas.json
+data/segredo.json
+data/mensagens.json
+data/smtp.json

@@ -1,0 +1,17 @@
+# Configuração real e dados de execução: nunca enviar ao GitHub
+site/config.php
+site/data/sal.json
+site/data/tentativas.json
+site/data/eventos.json
+site/data/*.lock
+
+# Backups, pacotes e arquivos de ferramentas
+*.bak*
+*.zip
+.env
+.claude/
+.superpowers/
+.DS_Store
+site/data/smtp.json
+site/data/mensagens.json
+site/data/segredo.json

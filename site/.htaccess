@@ -1,0 +1,122 @@
+Options -Indexes
+DirectoryIndex index.php
+# Endereço que não existe: mostra a página de erro do próprio site (não a da Hostinger)
+ErrorDocument 404 /404.php
+ServerSignature Off
+
+# Erros do PHP nunca aparecem para o visitante (vão para o log do servidor).
+# As diretivas php_flag só valem com mod_php ou LiteSpeed; em PHP-FPM elas causariam erro 500,
+# por isso ficam protegidas pelos blocos IfModule. O código PHP também desliga a exibição de erros.
+<IfModule mod_php.c>
+    php_flag display_errors off
+    php_flag log_errors on
+    php_flag expose_php off
+</IfModule>
+<IfModule lsapi_module>
+    php_flag display_errors off
+    php_flag log_errors on
+</IfModule>
+<IfModule LiteSpeed>
+    php_flag display_errors off
+    php_flag log_errors on
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Força HTTPS. Antes de publicar, confirme no hPanel da Hostinger que o SSL está ativo;
+    # se não estiver, comente as duas linhas abaixo para evitar erro de certificado.
+    # A segunda condição evita repetir o redirecionamento sem fim se a Hostinger ligar um CDN na frente do site.
+    RewriteCond %{HTTPS} off
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [L,R=301]
+
+    # Endereço com "www." vai para o endereço sem "www." (o mesmo usado no Google e no sitemap)
+    RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+    RewriteRule ^(.*)$ https://%1/$1 [L,R=301]
+
+    # A página inicial tem um endereço só: /index.php vai para / (o endereço usado no Google e no sitemap)
+    RewriteCond %{THE_REQUEST} \s/+index\.php[\s?]
+    RewriteRule ^index\.php$ / [R=301,L]
+
+    RewriteRule ^sitemap\.xml$ sitemap.php [L]
+    RewriteRule ^robots\.txt$ robots.php [L]
+    RewriteRule ^llms\.txt$ llms.php [L]
+
+    # Páginas de serviço com endereço limpo. O endereço antigo (servico.php?s=nome) vai para o novo com 301 (feito no servico.php).
+    RewriteRule ^servicos/(?:sites-e-landing-pages/)?([a-z0-9-]+)/?$ servico.php?s=$1 [L,QSA]
+
+    # Demais páginas sem ".php" no endereço: /projetos.php vai para /projetos (só GET; o envio de formulário não é redirecionado)
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{THE_REQUEST} \s/+(politica-de-privacidade|projetos|contato|evento)\.php[\s?]
+    RewriteRule ^(politica-de-privacidade|projetos|contato|evento)\.php$ /$1 [R=301,L]
+    RewriteRule ^(politica-de-privacidade|projetos|contato|evento)/?$ $1.php [L,QSA]
+
+    # Pastas internas e arquivos ocultos (.git, .env etc.) nunca são servidos
+    RewriteRule ^(includes|data|tests|ferramentas|referencias|logs-site)(/|$) - [F,L]
+    # /.well-known/ fica liberada: a renovação automática do certificado SSL passa por ela
+    RewriteRule ^\.well-known/ - [L]
+    RewriteRule (^|/)\. - [F,L]
+</IfModule>
+
+# Configuração e dados: bloqueados mesmo se o mod_rewrite estiver desligado
+<FilesMatch "^(config\.php|composer\.(json|lock)|package(-lock)?\.json)$">
+    Require all denied
+</FilesMatch>
+<FilesMatch "(\.(json|lock|tmp|bak|old|orig|swp|log|ini|sh|sql|md|dist|inc|env|yml|yaml|zip|tar|gz|tgz|7z|rar|corrompido)|~)$">
+    Require all denied
+</FilesMatch>
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Tipos de arquivo usados pelo site
+<IfModule mod_mime.c>
+    AddType application/manifest+json .webmanifest
+    AddType font/woff2 .woff2
+    AddType image/svg+xml .svg
+    AddType image/webp .webp
+    # Acentos certos no llms.txt e no nome do site instalado no celular
+    AddCharset UTF-8 .txt .webmanifest
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always unset X-Powered-By
+    Header unset X-Powered-By
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" "expr=%{HTTPS} == 'on'"
+    # Arquivos estáticos (CSS, JS, imagens, fontes): sem execução de scripts e sem moldura de outros sites
+    <FilesMatch "\.(css|js|svg|png|jpe?g|webp|woff2|webmanifest|txt)$">
+        Header always set Content-Security-Policy "default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; frame-ancestors 'none'"
+    </FilesMatch>
+    # Ícones e imagens mudam pouco: cache de 30 dias
+    <FilesMatch "\.(png|svg|webp|jpe?g)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+    # Fontes nunca mudam: cache de 1 ano
+    <FilesMatch "\.woff2$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+    # CSS e JS: todas as páginas (site e painel) os chamam com ?v=data do arquivo, então podem ficar 1 ano guardados
+    <FilesMatch "\.(css|js)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/webp "access plus 1 month"
+    ExpiresByType image/svg+xml "access plus 1 month"
+    ExpiresByType image/x-icon "access plus 1 month"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType application/manifest+json "access plus 1 week"
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/plain text/javascript application/javascript application/json application/manifest+json image/svg+xml application/xml
+</IfModule>
