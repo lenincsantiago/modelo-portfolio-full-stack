@@ -1573,6 +1573,12 @@ html.animacoes-pausadas .camada { position: relative; }
 .topo-btn { left: 14px; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
 /* Celular e tablet: "voltar ao topo" menor (44px), centralizado sobre o botão "?" de 56px */
 @media (max-width: 1023px) { .topo-btn { left: 20px; width: 44px; height: 44px; } }
+/* Celular e tablet: botões quase no pé da tela, sem somar o espaço da barrinha de gesto do iPhone (ela fica no centro).
+   18px é o mínimo para o canto arredondado da tela não cortar os botões */
+@media (max-width: 1023px) {
+    .chat-abrir, .wa-flutuante { bottom: 18px; }
+    .topo-btn { bottom: 86px; }
+}
 @media (min-width: 720px) { .chat-painel { left: 16px; right: auto; } }
 /* Links "Ver detalhes": o mesmo traço sublinhado dos outros links de texto do site */
 .mais-servico { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }

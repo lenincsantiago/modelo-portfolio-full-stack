@@ -88,8 +88,9 @@
         hamb.addEventListener('click', (e) => {
             e.preventDefault();
             definir(!nav.classList.contains('aberto'));
-            // O menu vem antes do botão no HTML: ao abrir, o foco vai para o primeiro link
-            if (nav.classList.contains('aberto')) nav.querySelector('a')?.focus();
+            // O menu vem antes do botão no HTML: aberto pelo teclado (detail 0), o foco vai para o primeiro link.
+            // No toque ou clique não, senão o primeiro item fica com o contorno de foco (iPhone)
+            if (e.detail === 0 && nav.classList.contains('aberto')) nav.querySelector('a')?.focus();
         });
         hamb.addEventListener('keydown', (e) => {
             if (e.key === ' ') {
