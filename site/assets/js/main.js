@@ -103,7 +103,9 @@
             if (e.key === 'Escape' && nav.classList.contains('aberto')) { definir(false); hamb.focus(); }
         });
         document.addEventListener('click', (e) => {
-            if (nav.classList.contains('aberto') && !e.target.closest('.barra')) definir(false);
+            // O fundo escurecido pertence à barra: um toque nele chega como toque na própria barra, abaixo dela
+            const noFundo = e.target.classList?.contains('barra') && e.clientY > e.target.getBoundingClientRect().bottom;
+            if (nav.classList.contains('aberto') && (noFundo || !e.target.closest('.barra'))) definir(false);
         });
         // Tab saiu do menu (para o conteúdo): fecha, senão o menu aberto fica por cima da página
         document.querySelector('.barra')?.addEventListener('focusout', (e) => {

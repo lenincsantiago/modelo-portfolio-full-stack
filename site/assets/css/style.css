@@ -1522,7 +1522,8 @@ html.animacoes-pausadas .camada { position: relative; }
 /* Capa do jogo: sem cortar o painel do Jogo Exemplo nas laterais */
 .jogo-capa { object-fit: contain; background: var(--tinta); }
 /* Menu aberto no celular: fundo escurecido atrás dele */
-.js .nav.aberto::after { content: ''; position: fixed; inset: 0; z-index: -1; background: rgba(0, 0, 0, .6); }
+/* O fundo é desenhado pela barra: dentro do .nav o clip-path da animação o recortava e ele não aparecia */
+@media (max-width: 1023px) { .js .barra:has(.nav.aberto)::after { content: ''; position: absolute; top: 100%; left: 0; right: 0; height: 100vh; z-index: -1; background: rgba(0, 0, 0, .6); } }
 
 /* ---------- Jogos e sistemas dentro das seções de site: aparecem, mas em ciano e depois dos itens de site ---------- */
 .outras-frentes { max-width: var(--medida); margin: var(--esp-4) 0; padding-left: 12px; border-left: 3px solid var(--ciano); color: var(--suave); font-size: .95rem; }
