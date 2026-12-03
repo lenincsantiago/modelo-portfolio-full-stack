@@ -62,7 +62,7 @@
     <?php
     // Base do assistente de perguntas: só os campos usados pelo navegador
     $baseChat = array_map(
-        fn($i) => array_intersect_key($i, array_flip(['id', 'rotulo', 'palavras', 'resposta', 'link', 'nome'])),
+        fn($i) => array_intersect_key($i, array_flip(['id', 'rotulo', 'palavras', 'resposta', 'link', 'nome', 'relacionados'])),
         array_filter($site['assistente'] ?? [], 'is_array')
     );
     $textosChat = [

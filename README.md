@@ -12,6 +12,7 @@ Site de uma página para quem vende **sites para pequenos negócios** e também 
   topo) que aparecem e somem conforme a rolagem;
 - um **assistente em modo terminal** (botão `?` ou Ctrl+K): responde dúvidas e aceita comandos
   (`ls`, `cat jogos`, `whoami`, `sudo contratar`), tudo no navegador, sem enviar nada a ninguém;
+- o assistente sugere "Você quis dizer?" quando há erro de digitação e mostra perguntas relacionadas;
 - uma página por serviço (`/servicos/<nome>`), com subpáginas dentro de "Sites e landing pages", política de privacidade (LGPD), página 404, `sitemap.xml`,
   `robots.txt` e `llms.txt`.
 

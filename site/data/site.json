@@ -271,9 +271,14 @@
             "id": "preco",
             "nome": "Quanto custa um site",
             "rotulo": "Quanto custa?",
-            "palavras": "quanto custa, quanto cobra, qual o preco, qual o valor, preco, valor, orcamento, custo do site, tabela de precos, quanto fica, quanto sai, investimento",
+            "palavras": "quanto custa, quanto cobra, qual o preco, qual o valor, preco, valor, orcamento, custo do site, tabela de precos, quanto fica, quanto sai, investimento, quanto e um site, quanto custa um site",
             "resposta": "O valor de um site depende do tamanho (quantas páginas), das funções (formulário, agendamento, integrações) e de quanto texto e imagem eu preciso criar. Me conte sobre o seu negócio pelo WhatsApp e eu envio um orçamento detalhado. Sistemas e jogos têm orçamento e condições combinados caso a caso.",
-            "link": ""
+            "link": "",
+            "relacionados": [
+                "pagamento",
+                "prazo",
+                "dois_modelos"
+            ]
         },
         {
             "id": "pagamento",
@@ -295,8 +300,8 @@
             "id": "mensalidade",
             "nome": "Custos mensais e anuais",
             "rotulo": "",
-            "palavras": "mensalidade, custo mensal, por mes, plano mensal, anual, todo mes, assinatura, custo fixo, custos recorrentes, quanto por ano, valor mensal",
-            "resposta": "A manutenção mensal inclui hospedagem e a renovação anual do domínio, enquanto o contrato estiver vigente. O valor é combinado no orçamento, antes de você decidir.",
+            "palavras": "mensalidade, custo mensal, por mes, plano mensal, anual, todo mes, assinatura, custo fixo, custos recorrentes, quanto por ano, valor mensal, quanto fica a mensalidade, sem mensalidade, sem pagar todo mes",
+            "resposta": "A manutenção mensal inclui hospedagem e a renovação anual do domínio, enquanto o contrato estiver vigente. O valor é combinado no orçamento, antes de você decidir. Para sites, os dois modelos têm manutenção mensal.",
             "link": ""
         },
         {
@@ -304,7 +309,7 @@
             "nome": "Valor da manutenção",
             "rotulo": "",
             "palavras": "quanto custa manter, manutencao, plano de manutencao, manter o site, suporte mensal, atualizacoes mensais, quanto custa a manutencao, quanto e a manutencao, valor da manutencao, valor da manutencao mensal, quanto custa a manutencao por mes, quanto e a manutencao por mes, manutencao por mes",
-            "resposta": "A manutenção mensal faz parte dos dois modelos (Criação + mensalidade e Assinatura), com fidelidade mínima de 12 meses. Inclui hospedagem, renovação do domínio, suporte e até 2 horas de atualizações ou 3 pedidos simples por mês. O valor é combinado no orçamento.",
+            "resposta": "Para sites: a manutenção mensal faz parte dos dois modelos (Criação + mensalidade e Assinatura), com fidelidade mínima de 12 meses. Inclui hospedagem, renovação do domínio, suporte e até 2 horas de atualizações ou 3 pedidos simples por mês. O valor é combinado no orçamento.",
             "link": ""
         },
         {
@@ -344,7 +349,7 @@
             "nome": "Como funciona o processo",
             "rotulo": "",
             "palavras": "previa, ver antes de pagar, ver antes, ver como ficaria, mostrar antes, como funciona, processo, passo a passo, etapas, como e o processo, como vai ser, como trabalha, como voce trabalha",
-            "resposta": "São quatro etapas: você conta sobre o seu negócio, recebe o orçamento, eu crio e você aprova a prévia, e por fim o projeto é publicado. O pagamento da criação é combinado em contrato antes de começar. Veja a seção Como funciona nesta página.",
+            "resposta": "São quatro etapas: você conta sobre o seu negócio, recebe o orçamento, eu crio e você aprova a prévia, e por fim o projeto é publicado. Na Criação + mensalidade, o pagamento da criação é combinado em contrato antes de começar. Veja a seção Como funciona nesta página.",
             "link": "#processo"
         },
         {
@@ -352,7 +357,7 @@
             "nome": "Quantidade de ajustes",
             "rotulo": "",
             "palavras": "quantas alteracoes, quantas revisoes, revisoes, ajustes, mudancas, pode mudar, alterar depois, quantas vezes, correcoes",
-            "resposta": "No modelo Criação + mensalidade, estão incluídas até 3 rodadas de revisão de design e estrutura. Na Assinatura, são 2. Mudanças além disso ou fora do que foi combinado são orçadas à parte.",
+            "resposta": "Para sites: no modelo Criação + mensalidade, estão incluídas até 3 rodadas de revisão de design e estrutura. Na Assinatura, são 2. Mudanças além disso ou fora do que foi combinado são orçadas à parte.",
             "link": ""
         },
         {
@@ -391,9 +396,14 @@
             "id": "o_que_faz",
             "nome": "O que você faz",
             "rotulo": "Serviços",
-            "palavras": "o que voce faz, que tipo de site, quais servicos, o que oferece, que servicos, faz o que, trabalha com que",
+            "palavras": "o que voce faz, que tipo de site, quais servicos, o que oferece, que servicos, faz o que, trabalha com que, fazem site, fazem sites, faz site, faz sites",
             "resposta": "Faço sites para pequenos negócios (sites, landing pages, formulários de orçamento, domínio, hospedagem e manutenção mensal). Também faço sistemas sob medida e jogos 3D que rodam no navegador, com orçamento caso a caso.",
-            "link": "#servicos"
+            "link": "#servicos",
+            "relacionados": [
+                "preco",
+                "exemplos",
+                "como_contratar"
+            ]
         },
         {
             "id": "landing",
@@ -439,7 +449,7 @@
             "id": "mapa",
             "nome": "Mapa e localização",
             "rotulo": "",
-            "palavras": "mapa, google maps, localizacao, endereco do negocio, meu endereco, como chegar, rota, onde fica, onde voce fica",
+            "palavras": "mapa, google maps, localizacao, endereco do negocio, meu endereco, como chegar, rota",
             "resposta": "Dá para incluir um mapa com o endereço e um botão para abrir a rota no celular. Basta me passar o endereço completo.",
             "link": ""
         },
@@ -472,7 +482,7 @@
             "nome": "Redes sociais",
             "rotulo": "",
             "palavras": "instagram, redes sociais, facebook, tiktok, rede social, linkar redes, integrar instagram, fotos do instagram",
-            "resposta": "Dá para colocar links e ícones das redes sociais no site. Mostrar as fotos do Instagram automaticamente depende de ferramentas extras, então combinamos antes.",
+            "resposta": "Dá para colocar links e ícones das redes sociais no site. Mostrar as fotos do Instagram automaticamente depende de ferramentas extras, então combinamos antes. Não faço gestão de redes sociais.",
             "link": ""
         },
         {
@@ -511,7 +521,7 @@
             "id": "anuncios",
             "nome": "Anúncios pagos",
             "rotulo": "",
-            "palavras": "anuncios, trafego pago, google ads, facebook ads, impulsionar, campanha paga, meta ads, faz anuncio, anuncio no google, anuncios no google, anuncio pago, propaganda no google, anunciar no google, publicidade no google, propaganda paga",
+            "palavras": "anuncios, trafego pago, google ads, facebook ads, impulsionar, campanha paga, meta ads, faz anuncio, anuncio no google, anuncios no google, anuncio pago, propaganda no google, anunciar no google, publicidade no google, propaganda paga, anuncio, anuncio no instagram, anuncio no facebook",
             "resposta": "Não faço gestão de anúncios pagos. O site fica preparado para receber visitas de campanhas, e posso indicar profissionais se você precisar.",
             "link": ""
         },
@@ -537,7 +547,12 @@
             "rotulo": "",
             "palavras": "dominio, nome do site, endereco do site, endereco do meu site, mudar o endereco, mudar endereco, trocar o endereco, mudar o dominio, trocar dominio, .com.br, registrar dominio, comprar dominio, meu dominio, url, renovar, renovacao, anual, pagar pelo dominio, valor do dominio, quanto custa o dominio, pagar anual pelo dominio",
             "resposta": "Registro e configuro o domínio, como seunegocio.com.br. O domínio fica no seu nome, e a renovação anual fica incluída na manutenção enquanto o contrato estiver vigente.",
-            "link": ""
+            "link": "",
+            "relacionados": [
+                "hospedagem",
+                "mensalidade",
+                "ssl"
+            ]
         },
         {
             "id": "dominio_existente",
@@ -584,7 +599,7 @@
             "nome": "Acesso e propriedade do site",
             "rotulo": "",
             "palavras": "codigo, codigo fonte, quem e dono, o site e meu, vai ser meu, sera meu, fica comigo, e meu, de quem e, fica no meu nome, propriedade, acesso ao site, senha do site, minha conta, fico com o site, eu fico com o site, ficar com o site, sou dono, eu sou o dono, dono do site, fico com o codigo, entregar o codigo, o site e de quem",
-            "resposta": "Depende do modelo. Na Criação + mensalidade, o código e o design passam a ser seus depois do pagamento total da criação. Na Assinatura, o site é licenciado enquanto a mensalidade estiver em dia. O domínio é sempre seu. Os detalhes estão no contrato.",
+            "resposta": "Para sites: depende do modelo. Na Criação + mensalidade, o código e o design passam a ser seus depois do pagamento total da criação. Na Assinatura, o site é licenciado enquanto a mensalidade estiver em dia. O domínio é sempre seu. Os detalhes estão no contrato.",
             "link": ""
         },
         {
@@ -600,7 +615,7 @@
             "nome": "Segurança e backup",
             "rotulo": "",
             "palavras": "seguranca, hacker, invadido, ataque, proteção, proteger o site, vírus, malware, se o site for invadido, site invadido, hackearem, hackeado, o site cair",
-            "resposta": "O site usa conexão criptografada (HTTPS), limite de tentativas de envio no formulário e acesso restrito aos arquivos do servidor. Na manutenção, faço backup do site toda semana e guardo as cópias das últimas 4 semanas. Nenhum site é totalmente livre de riscos, mas essas medidas reduzem bastante o perigo.",
+            "resposta": "Para sites: o site usa conexão criptografada (HTTPS), limite de tentativas de envio no formulário e acesso restrito aos arquivos do servidor. Na manutenção, faço backup do site toda semana e guardo as cópias das últimas 4 semanas. Nenhum site é totalmente livre de riscos, mas essas medidas reduzem bastante o perigo.",
             "link": ""
         },
         {
@@ -608,7 +623,7 @@
             "nome": "Backup do site",
             "rotulo": "",
             "palavras": "backup, backups, copia de seguranca, copias de seguranca, copia do site, perder o site, perder dados, perder o conteudo, perder as informacoes",
-            "resposta": "Sim. Na manutenção, faço backup do site toda semana e guardo as cópias das últimas 4 semanas. Se algo der errado, o site volta a partir da cópia mais recente.",
+            "resposta": "Para sites: na manutenção, faço backup do site toda semana e guardo as cópias das últimas 4 semanas. Se algo der errado, o site volta a partir da cópia mais recente.",
             "link": ""
         },
         {
@@ -616,7 +631,7 @@
             "nome": "O que a manutenção inclui",
             "rotulo": "",
             "palavras": "consigo alterar o site, alterar o site depois, mudar o site depois, o que inclui a manutencao, o que a manutencao faz, manutencao inclui, cuidam das fotos, cuidam do site, atualizar fotos, atualizar videos, trocar fotos, trocar foto, mudar foto, atualizar precos, trocar precos, mudar precos, atualizar catalogo, catalogo, fotos e videos, manutencao mensal",
-            "resposta": "A manutenção inclui hospedagem, renovação do domínio, backup semanal, suporte técnico e atualizações de textos, fotos, preços, horários e contatos, até 2 horas ou 3 pedidos simples por mês. Novas páginas, novas funções e mudança completa de design são orçadas à parte.",
+            "resposta": "Para sites: a manutenção inclui hospedagem, renovação do domínio, backup semanal, suporte técnico e atualizações de textos, fotos, preços, horários e contatos, até 2 horas ou 3 pedidos simples por mês. Novas páginas, novas funções e mudança completa de design são orçadas à parte.",
             "link": ""
         },
         {
@@ -641,22 +656,32 @@
             "rotulo": "Política de privacidade",
             "palavras": "politica de privacidade, privacidade, lgpd, dados pessoais, lei de protecao de dados, lei geral de protecao, responsavel pelos dados, responsavel pelo site, quem e o responsavel, quem cuida dos dados, responsavel pelos meus dados",
             "resposta": "A Política de Privacidade explica quais dados coletamos, por que, por quanto tempo guardamos e como você exerce seus direitos, conforme a LGPD. O responsável pelos dados é o Seu Nome Completo, pelo e-mail {email}.",
-            "link": "politica-de-privacidade"
+            "link": "politica-de-privacidade",
+            "relacionados": [
+                "dados_coletados",
+                "excluir_dados",
+                "cookies"
+            ]
         },
         {
             "id": "dados_coletados",
             "nome": "Quais dados são coletados",
             "rotulo": "",
             "palavras": "quais dados, o que coletam, coleta de dados, que dados vocês guardam, dados que voces guardam, o que guardam, voces guardam meus dados, guardam meus dados, guardam dados, guardam os dados, salvam meus dados, armazenam dados, voces guardam, guardam informacoes",
-            "resposta": "Só o que você escreve no formulário: nome, WhatsApp ou e-mail, a mensagem e, se quiser, o ramo do negócio e se já tem site. Para limitar envios repetidos, usamos um código temporário calculado a partir do endereço IP; o endereço em si não é guardado.",
-            "link": "politica-de-privacidade"
+            "resposta": "No formulário: nome, WhatsApp ou e-mail, a mensagem e, se quiser, o ramo do negócio e se já tem site. Por segurança, há também o horário e o número de tentativas de envio e um registro de segurança com parte do IP em tentativas suspeitas. Os cliques são contados de forma anônima, e a empresa de hospedagem registra os acessos ao servidor.",
+            "link": "politica-de-privacidade",
+            "relacionados": [
+                "venda_dados",
+                "excluir_dados",
+                "ip"
+            ]
         },
         {
             "id": "venda_dados",
             "nome": "Venda ou compartilhamento de dados",
             "rotulo": "",
-            "palavras": "vendem meus dados, vender dados, compartilham, repassam, terceiros, passam meus dados, dados para empresas",
-            "resposta": "Não vendo nem alugo dados. Eles são usados só para responder ao seu pedido e ficam com os fornecedores de hospedagem e de e-mail, que seguem as mesmas regras.",
+            "palavras": "vendem meus dados, vender dados, compartilham, repassam, terceiros, passam meus dados, dados para empresas, fora do pais, para fora do pais, exterior, transferencia internacional",
+            "resposta": "Não vendo nem alugo dados. Eles passam pelos fornecedores que mantêm o site e o e-mail, como a empresa de hospedagem e o provedor de e-mail. Podem ser entregues a autoridades se a lei exigir.",
             "link": "politica-de-privacidade"
         },
         {
@@ -664,7 +689,7 @@
             "nome": "Excluir meus dados",
             "rotulo": "",
             "palavras": "excluir meus dados, excluo meus dados, excluir dados, apagar dados, exclusao de dados, pedir exclusao, quero excluir, apagar minhas informacoes, excluir minhas informacoes, apagar meus dados, remover meus dados, deletar, direito ao esquecimento, tirar meus dados, excluir mensagem, quero que apaguem, apaguem meus dados, apaguem os dados, que apaguem, apagar tudo",
-            "resposta": "Você pode pedir a exclusão a qualquer momento. Escreva para {email} com o assunto \"Privacidade\" e eu apago o que estiver guardado sobre você.",
+            "resposta": "Você pode pedir a exclusão a qualquer momento. Escreva para {email} com o assunto \"Privacidade\" e eu apago o que estiver guardado sobre você, salvo o que a lei obriga a guardar.",
             "link": "politica-de-privacidade"
         },
         {
@@ -680,7 +705,7 @@
             "nome": "Endereço IP",
             "rotulo": "",
             "palavras": "endereco de ip, meu ip, ip, localizacao do visitante, saber onde estou, rastrear localizacao",
-            "resposta": "O endereço IP é usado só para limitar envios repetidos: o formulário aceita até 3 mensagens por hora por endereço. Na contagem de cliques, o IP nem é guardado, só um código temporário que troca todo dia. Não usamos o IP para localizar visitantes.",
+            "resposta": "O endereço IP é usado para segurança: um código temporário limita o formulário a 3 envios por hora, e outro, que troca todo dia, evita contagem falsa de cliques. Um registro de segurança guarda parte do IP em tentativas suspeitas e é apagado depois de 3 meses. A empresa que hospeda o site também registra os acessos. Não uso o IP para localizar visitantes.",
             "link": "politica-de-privacidade"
         },
         {
@@ -728,14 +753,14 @@
             "nome": "Horário de atendimento",
             "rotulo": "",
             "palavras": "horario de atendimento, que horas, atende quando, fim de semana, domingo, sabado, horario comercial",
-            "resposta": "Respondo pedidos de orçamento pelo WhatsApp e pelo e-mail em até 24 horas úteis. No suporte da manutenção, o atendimento é de segunda a sexta, das 8h às 18h (horário de Brasília).",
+            "resposta": "Respondo pedidos de orçamento pelo WhatsApp e pelo e-mail em até 24 horas úteis. No suporte da manutenção de sites, o atendimento é de segunda a sexta, das 8h às 18h (horário de Brasília).",
             "link": ""
         },
         {
             "id": "contato",
             "nome": "Como falar com você",
             "rotulo": "Falar no WhatsApp",
-            "palavras": "contato, telefone, falar com voce, como entro em contato, como falo com voce, numero, e-mail de contato",
+            "palavras": "contato, telefone, falar com voce, como entro em contato, como falo com voce, numero, e-mail de contato, qual o email, seu email, qual seu email",
             "resposta": "O jeito mais rápido é o WhatsApp, pelo botão em destaque do site. Também atendo por e-mail em {email}.",
             "link": "#contato"
         },
@@ -751,24 +776,34 @@
             "id": "cancelamento",
             "nome": "Cancelamento e reembolso",
             "rotulo": "",
-            "palavras": "reembolso, devolver dinheiro, se nao gostar, cancelar, cancelamento, desistir, desistencia, devolucao do dinheiro, devolver o dinheiro, devolucao, pedir o dinheiro de volta",
-            "resposta": "Depois de 12 meses de fidelidade, dá para cancelar com 30 dias de aviso, sem multa, desde que as faturas estejam em dia. Antes disso, a multa é de 20% das mensalidades que faltam até o fim da fidelidade. Se você desistir durante a criação, o pagamento da criação já feito não é devolvido, porque cobre o trabalho feito.",
-            "link": ""
+            "palavras": "reembolso, devolver dinheiro, se nao gostar, cancelar, cancelamento, desistir, desistencia, devolucao do dinheiro, devolver o dinheiro, devolucao, pedir o dinheiro de volta, cancelar meu contrato, posso cancelar",
+            "resposta": "Para sites: a fidelidade é de 12 meses, contados do termo de aceite final. Depois, dá para cancelar com 30 dias de aviso, sem multa, com as faturas em dia. Antes, a multa é de 20% das mensalidades que faltam, e ela não vale se eu descumprir o contrato. Desistência durante a criação, na Criação + mensalidade: a entrada não é devolvida, os serviços feitos são cobrados proporcionalmente e, se eu desistir sem justa causa, devolvo o que não foi feito. Na Assinatura, pergunte antes de assinar.",
+            "link": "",
+            "relacionados": [
+                "multa",
+                "fim_contrato",
+                "codigo_propriedade"
+            ]
         },
         {
             "id": "contrato",
             "nome": "Contrato",
             "rotulo": "",
-            "palavras": "contrato, documento, assinatura, termo, acordo, por escrito, formalizar, proposta por escrito, mandar proposta, enviar proposta, proposta escrita, proposta formal, criacao mais mensalidade, modelos",
-            "resposta": "Depois que o orçamento é aceito, envio o contrato por escrito, em um de dois modelos: Criação + mensalidade ou Assinatura (sem pagamento de criação, só a mensalidade). O contrato define o que está incluído, o prazo, o pagamento e as regras de cancelamento.",
-            "link": ""
+            "palavras": "contrato, documento, assinatura, termo, acordo, por escrito, formalizar, proposta por escrito, mandar proposta, enviar proposta, proposta escrita, proposta formal, criacao mais mensalidade, modelos, como funciona o contrato",
+            "resposta": "Depois do orçamento aceito, envio o contrato por escrito. Para sites há dois modelos: na Criação + mensalidade você paga a criação e a manutenção mensal; na Assinatura, só a mensalidade, com o site em licença de uso.",
+            "link": "",
+            "relacionados": [
+                "dois_modelos",
+                "fidelidade",
+                "assinatura_eletronica"
+            ]
         },
         {
             "id": "suporte",
             "nome": "Suporte depois do site pronto",
             "rotulo": "",
             "palavras": "depois de pronto, suporte, ajuda depois, pos venda, duvidas depois, quando der problema, apos a entrega, depois da entrega, ajudam se tiver problema, se tiver problema, se der problema, se der erro, se o site cair, se o site sair do ar, se algo quebrar, depois de pronto voces ajudam, voces ajudam, vocês ajudam",
-            "resposta": "Depois da publicação, o suporte da manutenção é de segunda a sexta, das 8h às 18h (horário de Brasília), com resposta em até 48 horas úteis. Nos 90 dias após o aceite final, defeitos de execução do que foi aprovado são corrigidos sem custo.",
+            "resposta": "Para sites: depois da publicação, o suporte da manutenção é de segunda a sexta, das 8h às 18h (horário de Brasília), com resposta em até 48 horas úteis. Nos 90 dias após o aceite final, defeitos de execução do que foi aprovado são corrigidos sem custo.",
             "link": ""
         },
         {
@@ -862,35 +897,236 @@
         {
             "id": "jogos",
             "nome": "Jogos 3D",
-            "palavras": "jogo, jogos, game, games, jogo 3d, jogos 3d, fazem jogos, faz jogo, jogo para empresa, jogo para evento, advergame, jogo exemplo, jogo educativo, jogo no navegador, quanto custa um jogo",
-            "resposta": "Faço jogos 3D que rodam direto no navegador, como o Jogo Exemplo. Servem para marcas, escolas e eventos. Jogos têm orçamento e condições combinados caso a caso: conte a ideia pelo WhatsApp.",
-            "link": "servicos/jogos-3d"
+            "palavras": "jogo, jogos, game, games, jogo 3d, jogos 3d, fazem jogos, faz jogo, jogo para empresa, jogo para evento, advergame, jogo exemplo, jogo educativo, jogo no navegador, quanto custa um jogo, jogo roda no celular, jogo funciona no celular",
+            "resposta": "Faço jogos 3D que rodam direto no navegador, como o Jogo Exemplo. Servem para marcas, escolas e eventos. Jogos têm orçamento e condições combinados caso a caso: conte a ideia pelo WhatsApp. Rodam no navegador do celular e do computador.",
+            "link": "servicos/jogos-3d",
+            "relacionados": [
+                "contrato_sistemas_jogos",
+                "prazo",
+                "exemplos"
+            ]
         },
         {
             "id": "sistemas",
             "nome": "Sistemas sob medida",
             "palavras": "sistema, sistemas, software, sistema sob medida, painel, painel administrativo, automacao, automatizar, crm, controle de clientes, planilha, sistema exemplo, organizar pedidos, gestao, quanto custa um sistema",
             "resposta": "Faço sistemas sob medida: painéis, cadastros e automações para organizar clientes, pedidos e rotinas, como o Sistema Exemplo. Funcionam no computador e no celular. Sistemas têm orçamento e condições combinados caso a caso: conte como você trabalha hoje pelo WhatsApp.",
-            "link": "servicos/software-sob-medida"
+            "link": "servicos/software-sob-medida",
+            "relacionados": [
+                "contrato_sistemas_jogos",
+                "prazo",
+                "exemplos"
+            ]
         },
         {
             "id": "garantia",
             "nome": "Garantia",
             "palavras": "garantia, tem garantia, garantia de 90 dias, defeito, deu defeito, corrigir erro, erro no site, bug",
-            "resposta": "Depois do aceite final, corrijo sem custo, por 90 dias, os defeitos de execução do que foi aprovado."
+            "resposta": "Para sites: corrijo sem custo, por 90 dias após o aceite final, os defeitos de execução do que foi aprovado, sem prejuízo dos seus direitos de consumidor."
         },
         {
             "id": "perguntas_assistente",
             "nome": "Privacidade do assistente",
-            "palavras": "guardam minhas perguntas, voces guardam minhas perguntas, minhas perguntas, o assistente guarda, o chat guarda, conversa fica salva, salvam a conversa, quem le as perguntas",
+            "palavras": "guardam minhas perguntas, voces guardam minhas perguntas, minhas perguntas, o assistente guarda, o chat guarda, conversa fica salva, salvam a conversa, quem le as perguntas, assistente grava, o assistente grava, assistente guarda, grava o que eu escrevo",
             "resposta": "As perguntas feitas aqui ficam só no seu navegador. Elas não são enviadas a ninguém nem guardadas."
         },
         {
             "id": "taxa_liberacao",
             "nome": "Taxa de Liberação",
             "palavras": "taxa de liberacao, o que e taxa de liberacao, liberacao, ficar com os arquivos, levar o site, sair da assinatura",
-            "resposta": "Na Assinatura, o site é licenciado. Depois dos 12 meses, quem quiser ficar com os arquivos paga a Taxa de Liberação, um valor único combinado em contrato. Se cancelar sem pagar a taxa, a licença termina e o site sai do ar, com aviso de 30 dias.",
+            "resposta": "Para sites: na Assinatura, o site é licenciado. Depois dos 12 meses, quem quiser ficar com os arquivos paga a Taxa de Liberação, um valor único combinado em contrato. Se cancelar sem pagar a taxa, a licença termina e o site sai do ar, com aviso de 30 dias.",
             "link": "#contratar"
+        },
+        {
+            "id": "fidelidade",
+            "nome": "Fidelidade",
+            "rotulo": "",
+            "palavras": "fidelidade, tem fidelidade, tempo minimo de contrato, permanencia, quanto tempo de fidelidade, tempo de fidelidade",
+            "resposta": "Para sites: a manutenção mensal tem fidelidade mínima de 12 meses, contados da assinatura do termo de aceite final.",
+            "link": "#contratar",
+            "relacionados": [
+                "multa",
+                "reajuste",
+                "fim_contrato"
+            ]
+        },
+        {
+            "id": "multa",
+            "nome": "Multa por cancelamento",
+            "rotulo": "",
+            "palavras": "multa, qual a multa, multa por cancelamento, multa rescisoria",
+            "resposta": "Para sites: cancelando antes dos 12 meses, a multa é de 20% das mensalidades que faltam. Ela não vale se o cancelamento for por descumprimento meu.",
+            "link": "#contratar",
+            "relacionados": [
+                "fidelidade",
+                "cancelamento",
+                "fim_contrato"
+            ]
+        },
+        {
+            "id": "reajuste",
+            "nome": "Reajuste",
+            "rotulo": "",
+            "palavras": "reajuste, mensalidade tem reajuste, aumento da mensalidade, ipca, vai aumentar",
+            "resposta": "Para sites: depois da fidelidade, o valor pode ser reajustado uma vez por ano, no máximo pelo IPCA, com 30 dias de aviso. Se não concordar, você encerra a manutenção sem multa.",
+            "link": ""
+        },
+        {
+            "id": "atraso_pagamento",
+            "nome": "Atraso de pagamento",
+            "rotulo": "",
+            "palavras": "atraso, multa por atraso, atrasar o pagamento, parar de pagar, deixar de pagar, nao pagar, juros, inadimplencia, se eu atrasar, fora do ar se eu atrasar",
+            "resposta": "Para sites: a partir do sexto dia de atraso há multa de 2% e juros de 1% ao mês. Passando de 15 dias, aviso por e-mail ou WhatsApp e dou 48 horas para regularizar. Depois disso, o site pode sair do ar; guardo os arquivos por 30 dias e reativo após o pagamento.",
+            "link": ""
+        },
+        {
+            "id": "dois_modelos",
+            "nome": "Diferença entre os modelos",
+            "rotulo": "",
+            "palavras": "dois modelos, os dois modelos, diferenca entre os modelos, o que e assinatura, como funciona a assinatura, qual modelo, criacao e assinatura, diferenca entre criacao e assinatura",
+            "resposta": "Para sites: na Criação + mensalidade você paga a criação e a manutenção mensal, tem até 3 rodadas de revisão e o código e o design passam a ser seus depois de quitar a criação. Na Assinatura não há taxa de criação, são até 2 revisões e o site é licenciado enquanto a mensalidade estiver em dia.",
+            "link": "#contratar",
+            "relacionados": [
+                "codigo_propriedade",
+                "fidelidade",
+                "taxa_liberacao"
+            ]
+        },
+        {
+            "id": "fim_contrato",
+            "nome": "Fim do contrato",
+            "rotulo": "",
+            "palavras": "fim do contrato, contrato acaba, quando o contrato acaba, terminar o contrato, encerrar o contrato, distrato, depois que acabar o contrato",
+            "resposta": "Para sites: na Criação + mensalidade, o site sai da minha hospedagem em 30 dias, e, se você pedir por escrito dentro desses 30 dias, entrego a cópia dos arquivos, do banco de dados e o código do domínio, sem pagamentos em aberto. Na Assinatura, o site fica no ar por 30 dias e a licença termina; os arquivos só vão com a Taxa de Liberação, em até 10 dias úteis, e o domínio é liberado se não houver mensalidades em aberto.",
+            "link": ""
+        },
+        {
+            "id": "servicos_extras",
+            "nome": "Serviços extras",
+            "rotulo": "",
+            "palavras": "servico extra, servicos extras, adicionar uma pagina, pagina nova, nova funcao, aditivo, mudar o design todo",
+            "resposta": "Para sites: páginas novas, funções novas ou mudança completa de design são orçadas à parte, em um termo aditivo. A mensalidade só muda se você concordar e assinar.",
+            "link": ""
+        },
+        {
+            "id": "materiais_atrasados",
+            "nome": "Envio dos materiais",
+            "rotulo": "",
+            "palavras": "demorar para enviar, enviar os materiais, atrasar os materiais, nao enviar os materiais, projeto pausado",
+            "resposta": "Para sites: o prazo conta a partir do recebimento dos materiais. Na Criação + mensalidade, se passarem 30 dias do pedido por escrito sem envio, o projeto é pausado, e a retomada depende da agenda e pode ter taxa de até 10% do valor da criação.",
+            "link": ""
+        },
+        {
+            "id": "assinatura_eletronica",
+            "nome": "Assinatura do contrato",
+            "rotulo": "",
+            "palavras": "assinar o contrato, assinar pelo gov, gov br, assinatura digital, assinatura eletronica, docusign, clicksign",
+            "resposta": "Para sites: o contrato pode ser assinado de forma eletrônica ou digital, por exemplo pelo Gov.br.",
+            "link": ""
+        },
+        {
+            "id": "foro",
+            "nome": "Foro",
+            "rotulo": "",
+            "palavras": "foro, foro do contrato, comarca, justica",
+            "resposta": "Para sites: o foro é a Comarca de Sua Cidade/UF, e o consumidor pode propor ação na cidade onde mora.",
+            "link": ""
+        },
+        {
+            "id": "sigilo",
+            "nome": "Sigilo",
+            "rotulo": "",
+            "palavras": "sigilo, confidencial, confidencialidade, mantem sigilo, segredo",
+            "resposta": "Para sites: na Criação + mensalidade, o contrato me obriga a manter sigilo sobre senhas, dados de clientes e informações confidenciais. Para a Assinatura, pergunte antes de assinar.",
+            "link": ""
+        },
+        {
+            "id": "portfolio_credito",
+            "nome": "Portfólio e crédito",
+            "rotulo": "",
+            "palavras": "no seu portfolio, aparecer no seu portfolio, credito no rodape, assinatura no rodape, desenvolvido por",
+            "resposta": "Para sites: posso usar imagens do projeto pronto no meu portfólio, sem dados pessoais ou confidenciais, e pôr um crédito discreto no rodapé, que você pode pedir por escrito para remover.",
+            "link": ""
+        },
+        {
+            "id": "dados_site_cliente",
+            "nome": "Dados no seu site",
+            "rotulo": "",
+            "palavras": "dados dos clientes, dados no meu site, clientes no meu site, controlador, operador",
+            "resposta": "Para sites: nos dados coletados pelo seu site, você é o controlador e eu sou o operador. Trato os dados só para hospedagem, manutenção e backup, e aviso você sobre incidentes de segurança.",
+            "link": ""
+        },
+        {
+            "id": "site_fora_do_ar",
+            "nome": "Site fora do ar",
+            "rotulo": "",
+            "palavras": "fora do ar, saiu do ar, site caiu, site nao abre, nao esta abrindo",
+            "resposta": "Para sites: se você já é cliente, me chame no WhatsApp. O suporte é de segunda a sexta, das 8h às 18h (horário de Brasília), com resposta em até 48 horas úteis, e a manutenção tem backup semanal.",
+            "link": "#contato"
+        },
+        {
+            "id": "seguranca_dados",
+            "nome": "Segurança dos dados",
+            "rotulo": "",
+            "palavras": "dados estao seguros, meus dados estao seguros, seguranca dos dados, vazamento, vazar dados, protegem meus dados",
+            "resposta": "Este site usa conexão criptografada (HTTPS), limite de envios no formulário e acesso restrito aos arquivos. Nenhum sistema é totalmente livre de riscos.",
+            "link": "politica-de-privacidade"
+        },
+        {
+            "id": "exemplos",
+            "nome": "Exemplos e portfólio",
+            "rotulo": "",
+            "palavras": "exemplos, ver exemplos, portfolio, tem portfolio, trabalhos anteriores, sites que fez",
+            "resposta": "Veja os trabalhos na seção Projetos.",
+            "link": "#projetos"
+        },
+        {
+            "id": "como_contratar",
+            "nome": "Como contratar",
+            "rotulo": "",
+            "palavras": "como contratar, quero um site, preciso de um site, quero contratar",
+            "resposta": "Me conte sobre o seu negócio pelo WhatsApp. Você recebe o orçamento, escolhe o modelo, assina o contrato e eu começo.",
+            "link": "#contratar"
+        },
+        {
+            "id": "editar_site",
+            "nome": "Editar o site",
+            "rotulo": "",
+            "palavras": "editar o site, posso editar, editar sozinho, mudar sozinho, alterar o site sozinho",
+            "resposta": "Para sites: a manutenção mensal inclui atualizações de textos, fotos, preços e horários, até 2 horas ou 3 pedidos simples por mês. Se quiser editar por conta própria, combine comigo pelo WhatsApp.",
+            "link": ""
+        },
+        {
+            "id": "teste_gratis",
+            "nome": "Teste grátis",
+            "rotulo": "",
+            "palavras": "teste gratis, gratis, de graca, periodo de teste, amostra",
+            "resposta": "Não há teste grátis anunciado. O orçamento é sem compromisso, e você aprova a prévia antes da publicação.",
+            "link": ""
+        },
+        {
+            "id": "trabalho_parceria",
+            "nome": "Trabalho, parceria e cursos",
+            "rotulo": "",
+            "palavras": "trabalhar com voce, quero trabalhar, estao contratando, vaga, emprego, estagio, parceria, curso, cursos",
+            "resposta": "Este site não oferece vagas nem cursos. Para propostas de trabalho ou parceria, escreva para {email}.",
+            "link": ""
+        },
+        {
+            "id": "contrato_sistemas_jogos",
+            "nome": "Contrato de sistemas e jogos",
+            "rotulo": "",
+            "palavras": "contrato de sistema, contrato de um sistema, contrato do sistema, contrato de jogo, contrato do jogo, contrato de um jogo",
+            "resposta": "Sistemas e jogos têm contrato por escrito, nos mesmos moldes dos de sites, com condições ajustadas a cada projeto.",
+            "link": "#contato"
+        },
+        {
+            "id": "retencao_dados",
+            "nome": "Por quanto tempo guardo os dados",
+            "rotulo": "",
+            "link": "politica-de-privacidade",
+            "palavras": "quanto tempo guardam, tempo guardam, guardam minha mensagem, quanto tempo vocês guardam minha mensagem, por quanto tempo guardam, retencao, quando apagam",
+            "resposta": "As mensagens do formulário ficam no servidor por até 12 meses. A cópia por e-mail e as conversas no WhatsApp são apagadas em até 12 meses após o último contato, salvo se virarem contrato, caso em que ficam enquanto ele durar e pelo prazo da lei. Os totais de cliques ficam até 90 dias, e os registros de segurança, 3 meses."
         }
     ]
 }

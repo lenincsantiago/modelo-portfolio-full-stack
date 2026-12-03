@@ -27,8 +27,9 @@
                 social: String(item.id || '').indexOf('social_') === 0,
                 // O texto do botão e o título do assunto também contam como palavras,
                 // assim a própria pergunta do botão sempre encontra a sua resposta
-                palavras: [...String(item.palavras).split(','), item.rotulo || '', item.nome || '']
-                    .map(normalizar).filter(p => p.length >= 2),
+                // Sem repetidas: o botão que repete uma palavra cadastrada não pode contar em dobro
+                palavras: [...new Set([...String(item.palavras).split(','), item.rotulo || '', item.nome || '']
+                    .map(normalizar).filter(p => p.length >= 2))],
             }))
             .filter(e => e.palavras.length);
     }
@@ -83,6 +84,45 @@
         }).filter(r => r.casou >= 2 && r.pontos >= LIMIAR_PALAVRAS).sort((a, b) => b.pontos - a.pontos);
     }
 
+    // Letras trocadas, a mais ou a menos entre duas palavras
+    function distancia(a, b) {
+        const t = [Array.from({ length: b.length + 1 }, (_, j) => j)];
+        for (let i = 1; i <= a.length; i++) {
+            t[i] = [i];
+            for (let j = 1; j <= b.length; j++) {
+                t[i][j] = Math.min(t[i - 1][j] + 1, t[i][j - 1] + 1, t[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+                // Duas letras vizinhas invertidas ("garantai") contam como um erro só
+                if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) t[i][j] = Math.min(t[i][j], t[i - 2][j - 2] + 1);
+            }
+        }
+        return t[a.length][b.length];
+    }
+
+    // "Você quis dizer?": até 3 assuntos com palavra parecida. Mesma primeira letra e tamanho próximo,
+    // para uma pergunta fora do assunto ("previsão") não virar sugestão ("revisão").
+    function sugerir(mensagem, entradas) {
+        const vocabulario = entradas.map(e => new Set(e.palavras.flatMap(conteudo)));
+        const conhecidas = new Set(vocabulario.flatMap(v => [...v]));
+        const tokens = conteudo(mensagem).filter(t => t.length >= 4 && !conhecidas.has(t));
+        return entradas.map((e, i) => {
+            let menor = Infinity;
+            let noNome = false; // a palavra parecida está no nome do assunto: ele é o principal
+            const nome = new Set(conteudo(String(e.item.id).replace(/_/g, ' ') + ' ' + (e.item.nome || '')));
+            tokens.forEach(t => vocabulario[i].forEach(k => {
+                if (k[0] !== t[0] || Math.abs(k.length - t.length) > 1) return;
+                const d = distancia(t, k);
+                // 2 trocas só em palavras de 6 ou 7 letras: nas longas, "previsão" viraria "preciso"
+                if (d > (t.length === 6 || t.length === 7 ? 2 : 1) || d > menor) return;
+                noNome = (d === menor && noNome) || nome.has(k);
+                menor = d;
+            }));
+            return { e, menor, noNome };
+        }).filter(r => r.menor < Infinity)
+            .sort((a, b) => a.menor - b.menor || b.noNome - a.noNome)
+            .slice(0, 3)
+            .map(r => ({ id: r.e.item.id, rotulo: r.e.item.rotulo || r.e.item.nome || r.e.item.id }));
+    }
+
     function textoFinal(texto, email) {
         return String(texto || '').split('{email}').join(email || '');
     }
@@ -97,7 +137,14 @@
         };
     }
 
-    // Retorna uma lista de respostas: { tipo: 'resposta' | 'padrao' | 'aviso', texto, link, rotulo, id }
+    // Regras que só existem em contrato de site: pergunta sobre sistema ou jogo não pode herdá-las
+    const CONTRATUAIS = new Set(('contrato cancelamento fidelidade multa reajuste atraso_pagamento dois_modelos fim_contrato '
+        + 'servicos_extras materiais_atrasados assinatura_eletronica foro sigilo portfolio_credito dados_site_cliente garantia '
+        + 'manutencao_valor taxa_liberacao revisoes codigo_propriedade suporte editar_site backup_manutencao backup '
+        + 'manutencao_inclui site_fora_do_ar mensalidade').split(' '));
+    const OUTRAS_FRENTES = /\b(sistemas?|jogos?|games?|softwares?|apps?|aplicativos?)\b/;
+
+    // Retorna uma lista de respostas: { tipo: 'resposta' | 'padrao' | 'aviso' | 'sugestao', texto, link, rotulo, id, opcoes }
     function responder(mensagem, itens, email, textos) {
         const padrao = (textos && textos.padrao) || RESPOSTA_PADRAO;
         const entradas = preparar(itens);
@@ -130,7 +177,20 @@
         }
 
         if (!escolhidas.length) {
+            const opcoes = sugerir(mensagem, entradas.filter(e => !e.social));
+            if (opcoes.length) return [{ tipo: 'sugestao', texto: 'Você quis dizer?', opcoes }];
             return [{ tipo: 'padrao', texto: textoFinal(padrao, email) }];
+        }
+
+        // Sistema, jogo ou app: a regra de site dá lugar à frase de contrato deles, sem apagar as outras dúvidas.
+        // Se a pessoa também falou em site, a regra de site continua (ela diz "Para sites").
+        const outras = entradas.find(e => e.item.id === 'contrato_sistemas_jogos');
+        if (outras && OUTRAS_FRENTES.test(normal) && escolhidas.some(r => CONTRATUAIS.has(r.e.item.id))) {
+            const falaDeSite = /\bsites?\b/.test(normal);
+            const resto = escolhidas.filter(r => r.e !== outras && (falaDeSite || !CONTRATUAIS.has(r.e.item.id)));
+            // Quem também pergunta preço ou se eu faço continua recebendo a resposta sobre sistemas ou jogos
+            const soApresentacao = !falaDeSite && !/\b(quanto custa|preco|valor|fazem)\b/.test(normal) && resto.every(r => ['jogos', 'sistemas', 'app'].includes(r.e.item.id));
+            escolhidas = [{ e: outras }, ...(soApresentacao ? [] : resto)];
         }
 
         const respostas = escolhidas.slice(0, LIMITE_RESPOSTAS).map(r => respostaDe(r.e.item, email));
@@ -144,6 +204,18 @@
     function responderBotao(id, itens, email) {
         const item = (itens || []).find(i => i && i.id === id);
         return item ? [respostaDe(item, email)] : [];
+    }
+
+    // Páginas de serviço (servicos/x) e a Política também valem: são endereços do próprio site
+    const linkSeguro = (href) => /^(https?:\/\/|[a-z0-9_-]+\.php|#|politica-de-privacidade$|servicos\/[a-z0-9-]+(\/[a-z0-9-]+)?$)/i.test(href || '');
+
+    // Até 3 assuntos ligados ao que foi respondido, sem repetir o que a pessoa acabou de ler
+    function relacionadosDe(respostas, itens) {
+        const achar = (id) => (itens || []).find(i => i && i.id === id);
+        const respondidos = respostas.filter(r => r.tipo === 'resposta').map(r => r.id);
+        const ids = new Set(respondidos.flatMap(id => (achar(id) || {}).relacionados || []));
+        return [...ids].filter(id => !respondidos.includes(id) && achar(id)).slice(0, 3)
+            .map(id => ({ id, rotulo: achar(id).rotulo || achar(id).nome || id }));
     }
 
     // ----- Interface -----
@@ -176,8 +248,6 @@
             if (texto !== undefined) n.textContent = texto;
             return n;
         };
-        // Páginas de serviço (servicos/x) também valem: são endereços do próprio site
-        const linkSeguro = (href) => /^(https?:\/\/|[a-z0-9_-]+\.php|#|servicos\/[a-z0-9-]+(\/[a-z0-9-]+)?$)/i.test(href || '');
         const rotuloLink = (href) => {
             if (href.indexOf('politica') !== -1) return 'Abrir a Política de Privacidade';
             if (href.charAt(0) === '#') return 'Ver na página';
@@ -279,16 +349,20 @@
             saudado = true;
             bolha('bot', txt('saudacao', 'Olá! Escreva a sua dúvida abaixo.'));
             const prontos = ['preco', 'prazo', 'o_que_faz', 'contato'].map(id => itens.find(i => i && i.id === id && i.rotulo)).filter(Boolean);
-            if (prontos.length) {
-                const linhaAtalhos = el('div', 'chat-atalhos');
-                prontos.forEach(item => {
-                    const b = el('button', 'chat-atalho', item.rotulo);
-                    b.type = 'button';
-                    b.addEventListener('click', () => perguntar(item.rotulo, item.id));
-                    linhaAtalhos.appendChild(b);
-                });
-                msgs.appendChild(linhaAtalhos);
-            }
+            if (prontos.length) atalhosDe(prontos);
+        };
+
+        // Botões de assunto (sugestões e perguntas relacionadas), no mesmo formato dos atalhos da saudação
+        const atalhosDe = (opcoes) => {
+            const linha = el('div', 'chat-atalhos');
+            opcoes.forEach(o => {
+                const b = el('button', 'chat-atalho', o.rotulo);
+                b.type = 'button';
+                b.addEventListener('click', () => perguntar(o.rotulo, o.id));
+                linha.appendChild(b);
+            });
+            msgs.appendChild(linha);
+            rolar();
         };
 
         const mostrarRespostas = (pergunta, respostas) => {
@@ -298,6 +372,11 @@
                     // E-mail abre o programa de e-mail direto (nova aba ficaria em branco); sem e-mail, sem botão
                     if (email) linkBotao(b, 'mailto:' + email + '?subject=' + encodeURIComponent('Dúvida pelo site') + '&body=' + encodeURIComponent(pergunta), 'Enviar e-mail', false);
                     if (wa) linkBotao(b, wa, 'Chamar no WhatsApp', true);
+                    return;
+                }
+                if (r.tipo === 'sugestao') {
+                    bolha('bot', r.texto);
+                    atalhosDe(r.opcoes);
                     return;
                 }
                 if (r.tipo === 'aviso') {
@@ -322,7 +401,10 @@
             bolha('usuario', limpo);
             if (!id && comando(limpo)) return;
             const doBotao = id ? responderBotao(id, itens, email) : [];
-            mostrarRespostas(limpo, doBotao.length ? doBotao : responder(limpo, itens, email, textos));
+            const respostas = doBotao.length ? doBotao : responder(limpo, itens, email, textos);
+            mostrarRespostas(limpo, respostas);
+            const relacionados = relacionadosDe(respostas, itens);
+            if (relacionados.length) atalhosDe(relacionados);
         };
 
         // Assistente e terminal são o mesmo cérebro: ls, cat jogos, whoami, sudo contratar e os easter eggs funcionam aqui.
@@ -438,7 +520,7 @@
     }
 
     if (typeof module !== 'undefined' && module.exports) {
-        module.exports = { normalizar, responder, responderBotao, preparar, pontuar };
+        module.exports = { normalizar, responder, responderBotao, preparar, pontuar, linkSeguro, relacionadosDe };
     }
     if (typeof window !== 'undefined') window.Assistente = { responder };
     if (typeof document !== 'undefined') {
