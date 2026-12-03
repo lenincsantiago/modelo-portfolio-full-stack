@@ -70,7 +70,6 @@
     --ease-entrada: cubic-bezier(.7, 0, .84, 0);
     --ease-padrao: cubic-bezier(.4, 0, .2, 1);
     --desloc: 16px;
-    --passo: 40ms;           /* atraso entre itens de um mesmo grupo */
     /* Hover dos cartões: sobe com "translate" (separado do "transform" das entradas, então um não atrasa o outro);
        a sombra chega junto e a borda acende rápido */
     --t-cartao: translate var(--dur-padrao) var(--ease-saida), box-shadow var(--dur-padrao) var(--ease-saida),
@@ -1043,24 +1042,24 @@ a, button, summary, label, input, textarea { touch-action: manipulation; }
     }
     .aguarda.visivel > :where(:not(.rotulo, .linha-tempo, .etapas, .faq)) {
         opacity: 1; transform: none;
-        transition: opacity var(--dur-padrao) var(--ease-saida) 160ms, transform var(--dur-padrao) var(--ease-saida) 160ms;
+        transition: opacity 200ms var(--ease-saida), transform 200ms var(--ease-saida);
     }
 
-    /* Jeito 2, "em sequência": listas sobem 8px, uma depois da outra, 40 ms entre itens
-       (main.js limita o índice a 7: o último começa em 0,4 s) */
+    /* Jeito 2, "em sequência": listas sobem 8px, uma depois da outra, 15 ms entre itens
+       (main.js limita o índice a 7: o último começa em 0,1 s) */
     .aguarda :where(.linha-tempo > li, .etapas > li, .faq > details, .campo, .form-contato .btn) {
         opacity: 0; transform: translate3d(0, 8px, 0);
     }
     .aguarda.visivel :where(.linha-tempo > li, .etapas > li, .faq > details, .campo, .form-contato .btn) {
         opacity: 1; transform: none;
-        transition: opacity var(--dur-padrao) var(--ease-saida) calc(120ms + var(--i, 0) * var(--passo)), transform var(--dur-padrao) var(--ease-saida) calc(120ms + var(--i, 0) * var(--passo));
+        transition: opacity 200ms var(--ease-saida) calc(var(--i, 0) * 15ms), transform 200ms var(--ease-saida) calc(var(--i, 0) * 15ms);
     }
     /* Cartões que entram assim também precisam do hover sem atraso (a regra acima trocaria a lista de transições) */
     .aguarda.visivel :where(.linha-tempo > li, .etapas > li, .faq > details) {
-        transition: opacity var(--dur-padrao) var(--ease-saida) calc(120ms + var(--i, 0) * var(--passo)), transform var(--dur-padrao) var(--ease-saida) calc(120ms + var(--i, 0) * var(--passo)), var(--t-cartao);
+        transition: opacity 200ms var(--ease-saida) calc(var(--i, 0) * 15ms), transform 200ms var(--ease-saida) calc(var(--i, 0) * 15ms), var(--t-cartao);
     }
     .aguarda.visivel > :where(.vazio) {
-        transition: opacity var(--dur-padrao) var(--ease-saida) 160ms, transform var(--dur-padrao) var(--ease-saida) 160ms, var(--t-cartao);
+        transition: opacity 200ms var(--ease-saida), transform 200ms var(--ease-saida), var(--t-cartao);
     }
 
 

@@ -341,7 +341,7 @@
                     obsSecoes.unobserve(en.target);
                 }
             });
-        }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+        }, { threshold: 0, rootMargin: '0px 0px 15% 0px' }); // começa um pouco antes de a seção entrar na tela
         secoes.forEach(s => { if (s.classList.contains('aguarda')) obsSecoes.observe(s); });
 
         // Teclado: se o foco chega a uma seção que ainda não apareceu, ela aparece na hora
