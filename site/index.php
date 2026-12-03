@@ -8,7 +8,6 @@ header('Cache-Control: private, no-cache');
 $site = carregar_dados();
 $lista = static fn(string $k): array => array_values(array_filter((array) ($site[$k] ?? []), 'is_array'));
 $servicos = $lista('servicos');
-$segmentos = array_values(array_filter($lista('segmentos'), fn($g) => trim((string) ($g['titulo'] ?? '')) !== ''));
 $processo = $lista('processo');
 $depoimentos = $lista('depoimentos');
 $faq = $lista('faq');
@@ -172,7 +171,7 @@ include __DIR__ . '/includes/cabecalho.php';
             </div>
         </section>
 
-        <?php // Ordem: promessa (topo) → as três frentes → projetos (a prova) → problema e ramos → o que todo site inclui → como funciona e como contratar → quem faz → perguntas → contato ?>
+        <?php // Ordem: promessa (topo) → as três frentes → projetos (a prova) → o que todo site inclui → como funciona e como contratar → quem faz → perguntas → contato ?>
         <?php // Três camadas: cada frente com a sua cor e a sua prova real. No computador a seção fica presa e a rolagem troca de camada (cyber.js) ?>
         <section id="camadas" class="camadas" aria-labelledby="t-camadas">
             <h2 id="t-camadas" class="sr-only"><?= e(t('camadas_titulo')) ?></h2>
@@ -182,7 +181,7 @@ include __DIR__ . '/includes/cabecalho.php';
                     <h3 id="t-web"><?= e(t('web_titulo')) ?></h3>
                     <p><?= e(t('web_texto')) ?></p>
                     <ul class="camada-itens"><?php foreach (array_filter(array_map('trim', explode('·', t('web_itens')))) as $item): ?><li><?= e($item) ?></li><?php endforeach; ?></ul>
-                    <p class="botoes"><a href="<?= e($wa) ?>" <?= LINK_EXTERNO ?> class="btn btn-tinta" data-evento="whatsapp_camadas"><?= e(t('web_botao')) ?></a> <a href="#contratar" class="btn-texto"><?= e(t('web_botao2')) ?> <span aria-hidden="true">↓</span></a></p>
+                    <p class="botoes"><a href="<?= e($wa) ?>" <?= LINK_EXTERNO ?> class="btn btn-tinta" data-evento="whatsapp_camadas"><?= e(t('web_botao')) ?></a> <a href="#servicos" class="btn-texto"><?= e(t('web_botao2')) ?> <span aria-hidden="true">↓</span></a></p>
                 </div>
                 <div class="camada-visual web-telas">
                     <?php // Três iPhones com a barra do Chrome (tudo desenho), sem horário
@@ -283,71 +282,36 @@ include __DIR__ . '/includes/cabecalho.php';
         </section>
         <?php endif; ?>
 
-        <?php // O problema do cliente: a frase de destaque é o título de verdade ?>
-        <section id="problema" class="secao reveal" aria-labelledby="t-problema">
-            <h2 class="destaque" id="t-problema"><?= e(t('dor_titulo')) ?></h2>
-            <p class="lead"><?= e(t('dor_texto')) ?></p>
-            <div class="comparativo">
-                <?php foreach (['ruim', 'bom'] as $lado): ?>
-                <div class="comp-coluna comp-<?= $lado ?>">
-                    <h3><?= e(t('dor_' . $lado . '_titulo')) ?></h3>
+        <section id="processo" class="secao reveal" aria-labelledby="t-processo">
+            <h2 id="t-processo"><?= e(t($processo ? 'sec_processo' : 'sec_contratar')) ?></h2>
+            <?php // As três ofertas já são os blocos coloridos; aqui fica só o que vem junto com todo site
+            $partes = array_values(array_filter($servicos, fn($s) => !empty($s['slug']) && eh_subpagina((string) $s['slug'])));
+            if ($partes): ?>
+            <div id="servicos" class="contratar-bloco">
+                <h3 class="contratar-titulo"><?= e(t('serv_partes_titulo')) ?></h3>
+                <div class="partes-site">
                     <ul>
-                        <?php foreach (array_filter(array_map('trim', explode('·', t('dor_' . $lado . '_itens')))) as $item): ?>
-                        <li><svg aria-hidden="true" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><?= $lado === 'bom' ? '<path d="M4 10.5l4 4 8-9"/>' : '<path d="M5 5l10 10M15 5L5 15"/>' ?></svg><span><?= e($item) ?></span></li>
+                        <?php foreach ($partes as $s): ?>
+                        <li><a href="<?= e(url_servico((string) $s['slug'])) ?>"><?= e((string) ($s['titulo'] ?? '')) ?></a><span><?= e((string) ($s['texto'] ?? '')) ?></span></li>
                         <?php endforeach; ?>
                     </ul>
                 </div>
-                <?php endforeach; ?>
+                <p><a class="mais-servico" href="<?= e(url_servico(SERVICO_PAI)) ?>"><?= e(t('btn_detalhes_servico')) ?><span class="sr-only">: <?= e(t('web_titulo')) ?></span></a></p>
             </div>
-        </section>
-
-        <?php if ($segmentos): ?>
-        <section id="para-quem" class="secao reveal" aria-labelledby="t-para-quem">
-            <h2 id="t-para-quem"><?= e(t('sec_para_quem')) ?></h2>
-            <p class="lead"><?= e(t('seg_intro')) ?></p>
-            <?php // Lista simples para quem está sem JavaScript; o main.js a esconde e monta o seletor a partir dela ?>
-            <div class="seg" data-seg data-grupo="<?= e(t('seg_grupo')) ?>" data-botao="<?= e(t('seg_botao')) ?>">
-                <ul class="seg-lista">
-                    <?php foreach ($segmentos as $g):
-                        $ramo = mb_strtolower(trim((string) ($g['titulo'] ?? ''))); ?>
-                    <li data-ramo="<?= e($ramo) ?>" data-wa="<?= e(wa_link($site, t('seg_msg', ['ramo' => $ramo]))) ?>">
-                        <strong><?= e((string) ($g['titulo'] ?? '')) ?></strong>
-                        <span><?= e((string) ($g['texto'] ?? '')) ?></span>
-                    </li>
-                    <?php endforeach; ?>
-                </ul>
-            </div>
-        </section>
-        <?php endif; ?>
-
-        <?php // As três ofertas já são os blocos coloridos; aqui fica só o que vem junto com todo site
-        $partes = array_values(array_filter($servicos, fn($s) => !empty($s['slug']) && eh_subpagina((string) $s['slug'])));
-        if ($partes): ?>
-        <section id="servicos" class="secao reveal" aria-labelledby="t-servicos">
-            <h2 id="t-servicos"><?= e(t('serv_partes_titulo')) ?></h2>
-            <div class="partes-site">
-                <ul>
-                    <?php foreach ($partes as $s): ?>
-                    <li><a href="<?= e(url_servico((string) $s['slug'])) ?>"><?= e((string) ($s['titulo'] ?? '')) ?></a><span><?= e((string) ($s['texto'] ?? '')) ?></span></li>
-                    <?php endforeach; ?>
-                </ul>
-            </div>
-            <p><a class="mais-servico" href="<?= e(url_servico(SERVICO_PAI)) ?>"><?= e(t('btn_detalhes_servico')) ?><span class="sr-only">: <?= e(t('web_titulo')) ?></span></a></p>
-        </section>
-        <?php endif; ?>
-
-        <section id="processo" class="secao reveal" aria-labelledby="t-processo">
-            <h2 id="t-processo"><?= e(t($processo ? 'sec_processo' : 'sec_contratar')) ?></h2>
+            <?php endif; ?>
             <?php if ($processo): ?>
+            <div class="contratar-bloco">
+            <h3 class="contratar-titulo"><?= e(t('sec_passos')) ?></h3>
             <ol class="etapas">
                 <?php foreach ($processo as $i => $etapa): ?>
                 <li class="etapa">
                     <span class="etapa-num" aria-hidden="true"><?= str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) ?></span>
-                    <h3><?= e($etapa['titulo'] ?? '') ?></h3>
+                    <h4><?= e($etapa['titulo'] ?? '') ?></h4>
                     <p><?= e($etapa['texto'] ?? '') ?></p>
                 </li>
                 <?php endforeach; ?>
             </ol>
+            </div>
             <?php endif; ?>
             <div id="contratar" class="contratar-bloco">
                 <h3 class="contratar-titulo" id="t-contratar"><?= e(t('sec_contratar')) ?></h3>

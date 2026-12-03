@@ -105,7 +105,7 @@ $jsonld = $indexar
 ?>
 <!DOCTYPE html>
 <?php /* "flutuantes-espera" já no HTML: os botões flutuantes nascem escondidos e não piscam antes do main.js rodar */ ?>
-<html lang="pt-BR" class="<?= ($pagina ?? '') === 'politica' ? '' : 'flutuantes-espera' ?>" <?= ($pagina ?? '') === 'politica' ? 'data-flutuantes="sempre"' : '' ?>>
+<html lang="pt-BR" class="<?= ($pagina ?? '') === 'inicio' ? 'flutuantes-espera' : '' ?>">
 <head>
     <meta charset="UTF-8">
     <?php if (!empty($baseRaiz)): ?>
@@ -169,7 +169,7 @@ $jsonld = $indexar
         ?>
         <nav class="nav" id="nav" aria-label="Principal">
             <?php // Uma entrada para cada frente (Sites, Sistemas, Jogos) e depois o que o cliente procura, na ordem da página.
-                  // "Serviços" e "Quem faz" ficam fora para o menu caber numa linha (o rodapé tem a lista de serviços) ?>
+                  // "Serviços" fica fora para o menu caber numa linha (o rodapé tem a lista de serviços) ?>
             <a href="<?= e($ancora('camada-web')) ?>"><?= e(t('menu_sites')) ?></a>
             <a href="<?= e($ancora('camada-software')) ?>"><?= e(t('menu_software')) ?></a>
             <a href="<?= e($ancora('camada-games')) ?>"><?= e(t('menu_jogos')) ?></a>
@@ -177,6 +177,7 @@ $jsonld = $indexar
             <?php if ($temItens('processo')): ?>
             <a href="<?= e($ancora('processo')) ?>"><?= e(t('menu_processo')) ?></a>
             <?php endif; ?>
+            <a href="<?= e($ancora('sobre')) ?>"><?= e(t('menu_sobre')) ?></a>
             <?php if ($temItens('faq')): ?>
             <a href="<?= e($ancora('faq')) ?>"><?= e(t('menu_faq')) ?></a>
             <?php endif; ?>

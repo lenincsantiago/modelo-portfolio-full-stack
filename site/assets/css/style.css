@@ -556,37 +556,7 @@ a, button, summary, label, input, textarea { touch-action: manipulation; }
 @media (min-width: 720px) {
     .sobre-autor { grid-template-columns: 260px minmax(0, 1fr); align-items: start; gap: var(--esp-7); }
 }
-.secao h2:not(.rotulo) { font-size: clamp(1.8rem, 5.4vw, 2.9rem); font-weight: 800; letter-spacing: -.02em; margin-bottom: 16px; text-wrap: balance; }
-.destaque { font-size: clamp(1.5rem, 4.6vw, 2.3rem); font-weight: 700; line-height: 1.2; color: var(--texto); max-width: var(--medida); margin-bottom: 16px; text-wrap: balance; }
-/* Problema: duas colunas lado a lado, sem caixas; o lado "explica" ganha o acento */
-.comparativo { display: grid; gap: var(--esp-6); margin-top: var(--esp-6); }
-.comp-coluna h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: var(--esp-3); padding-bottom: var(--esp-2); border-bottom: 1px solid var(--linha); }
-.comp-bom h3 { color: var(--acento); border-bottom-color: var(--acento); }
-.comp-coluna ul { display: grid; gap: var(--esp-3); }
-.comp-coluna li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--esp-3); align-items: start; color: var(--suave); }
-.comp-coluna li svg { margin-top: .2em; }
-.comp-ruim li svg { color: var(--suave); opacity: .7; }
-.comp-bom li { color: var(--texto); }
-.comp-bom li svg { color: var(--acento); }
-@media (min-width: 720px) {
-    .comparativo { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--esp-7); }
-}
-/* Para quem é: sem JavaScript, uma lista simples; com JavaScript, botões de ramo e um painel que muda */
-.seg { margin-top: var(--esp-6); }
-.seg-lista { display: grid; gap: var(--esp-4); }
-.seg-lista li { display: grid; gap: var(--esp-1); }
-.seg-lista strong { font-weight: 700; }
-.seg-lista span { color: var(--suave); }
-.seg-ativo .seg-lista { display: none; }
-.seg-botoes { display: flex; flex-wrap: wrap; gap: var(--esp-2); }
-.seg-botao { font: inherit; font-size: .98rem; font-weight: 600; color: var(--texto); background: transparent; border: 1px solid var(--linha-forte); border-radius: 999px; padding: 10px 16px; min-height: 44px; cursor: pointer; transition: background-color var(--dur-curta, .15s) ease, color var(--dur-curta, .15s) ease, border-color var(--dur-curta, .15s) ease; }
-.seg-botao:hover { border-color: var(--acento); }
-.seg-botao[aria-pressed="true"] { background: var(--acento); border-color: var(--acento); color: var(--sobre-acento); }
-.seg-botao:active { transform: scale(.97); }
-.seg-painel { margin-top: var(--esp-6); padding-top: var(--esp-5); border-top: 1px solid var(--linha-forte); display: grid; gap: var(--esp-3); justify-items: start; }
-.seg-painel h3 { font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.15; text-wrap: balance; }
-.seg-painel p { font-size: clamp(1.15rem, 3vw, 1.35rem); color: var(--texto); max-width: 52ch; }
-.seg-painel .btn { margin-top: var(--esp-2); }
+.secao h2:not(.rotulo) { margin-bottom: 16px; text-wrap: balance; }
 
 /* Serviços: linhas separadas por filete, sem caixas nem numeração */
 .linha-tempo { display: grid; border-top: 1px solid var(--linha-forte); }
@@ -784,7 +754,7 @@ a, button, summary, label, input, textarea { touch-action: manipulation; }
 .pagina .botoes { margin-top: 28px; margin-bottom: 8px; }
 .voltar { margin-top: 36px; }
 .voltar a { display: inline-flex; align-items: center; min-height: 44px; color: var(--acento); font-weight: 700; }
-.ajuda { color: var(--suave); font-size: .95rem; }
+.ajuda, .texto-legal p.ajuda:not(.rotulo) { color: var(--suave); font-size: .95rem; }
 .migalhas { font-size: .95rem; color: var(--suave); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .migalhas a { color: var(--acento); min-height: 44px; display: inline-flex; align-items: center; }
 
@@ -814,14 +784,15 @@ a, button, summary, label, input, textarea { touch-action: manipulation; }
 .etapas { display: grid; max-width: var(--medida); border-top: 1px solid var(--linha-forte); }
 .etapas > li { position: relative; padding: 22px 0 22px 64px; border-bottom: 1px solid var(--linha); }
 .etapa-num { position: absolute; left: 0; top: 20px; font-size: 1.9rem; font-weight: 800; line-height: 1; color: var(--acento); }
-.etapas h3 { margin: 0 0 6px; font-size: 1.25rem; }
+.etapas h4 { margin: 0 0 6px; font-size: 1.25rem; line-height: 1.15; }
 .etapas p { color: var(--suave); }
 /* Como contratar: os dois modelos lado a lado */
 .modelos { display: grid; gap: var(--esp-4); margin-top: var(--esp-5); }
 .modelo { padding: 24px; border-radius: 14px; background: var(--painel); border: 1px solid var(--linha); display: grid; gap: var(--esp-2); align-content: start; }
 .modelo h3 { font-size: 1.3rem; }
-.modelo p { color: var(--suave); }
-.modelo-nome { color: var(--texto); font-weight: 800; font-size: 1.3rem; letter-spacing: -.01em; }
+/* Texto dos quadros e a nota deste bloco em um cinza mais claro que o --suave do resto do site */
+.modelo p, .contratar-bloco .outras-frentes { color: #dcd9d1; }
+.modelo .modelo-nome { color: var(--texto); font-weight: 800; font-size: 1.3rem; letter-spacing: -.01em; }
 .inclui { margin-top: var(--esp-6); max-width: var(--medida); }
 .inclui h3 { font-size: 1.2rem; margin: 0; }
 .inclui summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; cursor: pointer; list-style: none; border-block: 1px solid var(--linha); }
@@ -936,8 +907,6 @@ a, button, summary, label, input, textarea { touch-action: manipulation; }
 /* Escondido só visualmente: continua alcançável pelo teclado e aparece ao receber foco */
 .flutuantes-espera .chat-abrir:not(:focus),
 .perto-rodape .chat-abrir:not(:focus),
-.perto-contato .chat-abrir:not(:focus),
-.perto-contato .topo-btn.mostrar:not(:focus),
 .perto-rodape .topo-btn.mostrar:not(:focus) { opacity: 0; pointer-events: none; transform: translateY(12px); }
 .chat-abrir-icone {
     display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
@@ -1006,16 +975,14 @@ a, button, summary, label, input, textarea { touch-action: manipulation; }
     gap: 10px; padding: 0 14px; font-size: .95rem; font-weight: 700; line-height: 1.2;
 }
 .chat-abrir { left: 14px; }
-.wa-flutuante { right: 14px; background: #2ad266; color: #133f24; }
+.wa-flutuante { right: 14px; background: #2ad266; color: #04150a; }
 .wa-flutuante:hover { background: #22c05a; }
 .wa-flutuante .wa-icone { width: 24px; height: 24px; fill: #fff; }
 .chat-abrir-icone { width: 24px; height: 24px; }
 .topo-btn { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); left: 14px; width: 48px; height: 48px; }
 .topo-btn svg { width: 22px; height: 22px; }
-/* Celular e tablet (até 1023px): os dois botões flutuantes viram círculos só com o símbolo ("?" e WhatsApp).
-   O "voltar ao topo" sai, para nenhum botão ficar por cima do texto */
+/* Celular e tablet (até 1023px): os dois botões flutuantes viram círculos só com o símbolo ("?" e WhatsApp) */
 @media (max-width: 1023px) {
-    .topo-btn { display: none; }
     .chat-painel { width: min(420px, calc(100vw - 32px)); }
     .chat-abrir, .wa-flutuante { min-width: 0; width: 56px; height: 56px; min-height: 56px; padding: 0; gap: 0; border-radius: 50%; }
     .chat-abrir-texto, .wa-texto { display: none; }
@@ -1055,7 +1022,7 @@ a, button, summary, label, input, textarea { touch-action: manipulation; }
     .pagina .secao { padding-left: 0; padding-right: 0; }
     .secao { padding-top: 64px; padding-bottom: 64px; }
 }
-/* Notebook pequeno (1024 a 1199px): espaços menores, para as 6 opções do menu caberem ao lado do botão */
+/* Notebook pequeno (1024 a 1199px): espaços menores, para as opções do menu caberem ao lado do botão */
 @media (min-width: 1024px) and (max-width: 1199px) {
     .barra { gap: 16px; }
     .nav a { padding: 8px 10px; }
@@ -1277,6 +1244,15 @@ a, button, summary, label, input, textarea { touch-action: manipulation; }
     .nav { gap: 0; }
     .nav a { padding: 8px 7px; font-size: .9rem; }
 }
+/* Seção que está na tela: texto claro com um traço laranja embaixo, sem fundo, para não parecer um segundo botão */
+.nav a[aria-current="location"] { color: var(--texto); background: transparent; border-radius: 0; box-shadow: inset 0 -2px 0 var(--acento); }
+/* 1024 a 1199px: menu mais compacto, para os 8 itens caberem ao lado do botão */
+@media (min-width: 1024px) and (max-width: 1199px) {
+    .barra { padding-left: 20px; padding-right: 20px; }
+    .nav a { padding: 8px 5px; font-size: .85rem; }
+}
+/* Celular e tablet: com o menu aberto, o "Pedir orçamento no WhatsApp" do topo da página some de trás dele */
+@media (max-width: 1023px) { body:has(.nav.aberto) .topo-hero .btn-sol { visibility: hidden; } }
 
 /* Botões: cantos retos, cor chapada */
 .btn { border-radius: 0; }
@@ -1490,7 +1466,7 @@ html.animacoes-pausadas .camada { position: relative; }
 
 /* Cantos retos em todo o site (mesma linguagem dos botões da v2).
    Ficam redondos só o que imita objetos reais: o celular, as bolinhas do carrossel e os botões flutuantes. */
-.pular, .hamb, .btn-topo, .seg-botao, .resultado, .projeto, .projeto-dominio,
+.pular, .hamb, .btn-topo, .resultado, .projeto, .projeto-dominio,
 .vazio, .depoimento, .link-assistente, .quem-responde, .aviso, .links-servicos a, .modelo, .rodape-cta,
 .chat-painel, .chat-form input, .autor-foto img { border-radius: 0; }
 @media (min-width: 1024px) { .nav a { border-radius: 0; } }
@@ -1591,7 +1567,11 @@ html.animacoes-pausadas .camada { position: relative; }
 .chat-abrir { left: 14px; right: auto; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
 /* Enquanto os dois são só ícone (até 1859px): lado a lado, ocupando uma faixa só de 56px no pé da tela */
 .chat-abrir-icone { border-radius: 0; }
+/* Botão do assistente: borda preta com um fio claro por fora, para não se confundir com o fundo grafite */
+.chat-abrir { border: 3px solid #000; box-shadow: 0 0 0 1px rgba(243, 241, 234, .45), 0 8px 20px -10px rgba(0, 0, 0, .6); }
 .topo-btn { left: 14px; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+/* Celular e tablet: "voltar ao topo" menor (44px), centralizado sobre o botão "?" de 56px */
+@media (max-width: 1023px) { .topo-btn { left: 20px; width: 44px; height: 44px; } }
 @media (min-width: 720px) { .chat-painel { left: 16px; right: auto; } }
 /* Links "Ver detalhes": o mesmo traço sublinhado dos outros links de texto do site */
 .mais-servico { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }

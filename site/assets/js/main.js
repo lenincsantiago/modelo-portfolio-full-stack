@@ -111,12 +111,39 @@
         });
     }
 
+    /* ---------- Menu: marca o item da seção que está na tela (só onde a seção existe, ou seja, na página inicial) ---------- */
+    const itensMenu = [...document.querySelectorAll('.nav a[href*="#"]')]
+        .map(a => ({ a, alvo: document.getElementById(a.getAttribute('href').split('#')[1]) }))
+        .filter(item => item.alvo);
+    const marcarMenu = () => {
+        const linha = window.innerHeight * 0.4;
+        // Os blocos coloridos se empilham ao rolar: quando mais de um cobre a linha, vale o último
+        const atual = itensMenu.filter(({ alvo }) => {
+            const r = alvo.getBoundingClientRect();
+            return r.top <= linha && r.bottom > linha;
+        }).pop();
+        itensMenu.forEach((item) => {
+            if (item === atual) item.a.setAttribute('aria-current', 'location');
+            else item.a.removeAttribute('aria-current');
+        });
+    };
+    if (itensMenu.length) {
+        aoRolar.push(marcarMenu);
+        marcarMenu();
+    }
+
     /* ---------- Botão "voltar ao topo" e WhatsApp flutuante ---------- */
+    // Na página inicial os botões flutuantes só entram quando o bloco "Sites" chega à tela
+    const blocoSites = document.getElementById('camada-web');
+    const chegou = (el) => el.getBoundingClientRect().top < window.innerHeight * 0.6;
+    // O "voltar ao topo" usa a mesma medida nas outras páginas, com o primeiro bloco depois da abertura
+    const marcoTopo = blocoSites || document.querySelector('.pagina-topo + .secao, .texto-legal h2');
     const topoBtn = document.getElementById('topo-btn');
     if (topoBtn) {
         topoBtn.hidden = false;
         aoRolar.push(y => {
-            const mostrar = y > 600;
+            // y > 100: nas páginas de abertura curta o primeiro bloco já nasce na tela
+            const mostrar = marcoTopo ? y > 100 && chegou(marcoTopo) : y > 600;
             topoBtn.classList.toggle('mostrar', mostrar);
             topoBtn.tabIndex = mostrar ? 0 : -1;
         });
@@ -127,12 +154,11 @@
         });
     }
 
-    // WhatsApp flutuante e botão de dúvidas: entram depois de rolar um pouco, para não cobrir os botões
-    // e o texto da primeira tela (que já tem o seu próprio botão de contato). O WhatsApp sai quando
+    // WhatsApp flutuante e botão de dúvidas: na página inicial entram no bloco "Sites", para não cobrir os
+    // botões e o texto da primeira tela (que já tem o seu próprio botão de contato). O WhatsApp sai quando
     // o formulário de contato ou o rodapé estão na tela.
-    // Política de privacidade: botões à vista desde o topo, sem esperar rolar (mas saem no rodapé, como nas outras páginas)
-    const flutuantesSempre = raiz.dataset.flutuantes === 'sempre';
-    if (!flutuantesSempre) raiz.classList.add('flutuantes-espera');
+    // Outras páginas: os dois à vista desde o topo e saem só no rodapé
+    if (blocoSites) raiz.classList.add('flutuantes-espera');
     const waFlutuante = document.getElementById('wa-flutuante');
     if (waFlutuante) {
         let liberado = false;
@@ -148,8 +174,6 @@
                 esperar(() => waFlutuante.classList.remove('chama'), 1000);
             }
         };
-        // Página curta, que quase não rola: os botões ficam sempre à vista
-        const curta = document.documentElement.scrollHeight - window.innerHeight < 400;
         const liberar = (sim) => {
             if (sim === liberado) return;
             liberado = sim;
@@ -158,17 +182,16 @@
         };
         waFlutuante.classList.add('espera');
         // Voltando ao topo, eles saem de novo e deixam a primeira tela livre
-        aoRolar.push(y => liberar(curta || flutuantesSempre || y > 320));
-        liberar(curta || flutuantesSempre);
+        aoRolar.push(() => liberar(!blocoSites || chegou(blocoSites)));
+        liberar(!blocoSites);
         if (temObservador) {
             const alvos = document.querySelectorAll('#contato, .rodape');
             const naTela = new Set();
             const obs = new IntersectionObserver((entradas) => {
                 entradas.forEach(en => { if (en.isIntersecting) naTela.add(en.target); else naTela.delete(en.target); });
                 perto = naTela.size > 0;
-                // Na seção de contato só o WhatsApp sai (ela já tem os seus botões); no rodapé saem o assistente e o topo também
+                // Na seção de contato só o WhatsApp sai (ela já tem os seus botões); o assistente e o topo saem só no rodapé
                 raiz.classList.toggle('perto-rodape', [...naTela].some(a => a.classList.contains('rodape')));
-                raiz.classList.toggle('perto-contato', [...naTela].some(a => a.id === 'contato'));
                 atualizar();
             }, { threshold: 0.15 });
             alvos.forEach(a => obs.observe(a));
@@ -940,69 +963,6 @@
 
         atualizar();
         agendar();
-    }
-
-    // Para quem é: transforma a lista de ramos em botões e mostra, para o ramo escolhido,
-    // o que o site teria e um botão de WhatsApp com a mensagem já escrita
-    const seg = document.querySelector('[data-seg]');
-    const itensSeg = seg ? [...seg.querySelectorAll('.seg-lista > li')] : [];
-    if (seg && itensSeg.length) {
-        const dados = itensSeg.map((li) => ({
-            titulo: li.querySelector('strong').textContent,
-            texto: li.querySelector('span').textContent,
-            ramo: li.dataset.ramo,
-            wa: li.dataset.wa
-        }));
-        const grupo = document.createElement('div');
-        grupo.className = 'seg-botoes';
-        grupo.setAttribute('role', 'group');
-        grupo.setAttribute('aria-label', seg.dataset.grupo || '');
-        const painel = document.createElement('div');
-        painel.className = 'seg-painel';
-        painel.setAttribute('aria-live', 'polite');
-        const nome = document.createElement('h3');
-        const texto = document.createElement('p');
-        const acao = document.createElement('a');
-        acao.className = 'btn btn-sol';
-        acao.dataset.evento = 'whatsapp_contato';
-        acao.target = '_blank';
-        acao.rel = 'noopener noreferrer';
-        painel.append(nome, texto, acao);
-
-        const botoes = dados.map((d, i) => {
-            const b = document.createElement('button');
-            b.type = 'button';
-            b.className = 'seg-botao';
-            b.textContent = d.titulo;
-            b.setAttribute('aria-pressed', 'false');
-            b.addEventListener('click', () => escolher(i, true));
-            grupo.appendChild(b);
-            return b;
-        });
-
-        let atual = -1;
-        function escolher(i, animar) {
-            if (i === atual) return;
-            atual = i;
-            botoes.forEach((b, k) => b.setAttribute('aria-pressed', k === i ? 'true' : 'false'));
-            nome.textContent = dados[i].titulo;
-            texto.textContent = dados[i].texto;
-            acao.textContent = (seg.dataset.botao || '').replace('{ramo}', dados[i].ramo);
-            const aviso = document.createElement('span');
-            aviso.className = 'sr-only';
-            aviso.textContent = ' (abre em nova aba)';
-            acao.appendChild(aviso);
-            acao.href = dados[i].wa;
-            if (animar && !semMovimento && painel.animate) {
-                painel.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }],
-                    { duration: 220, easing: 'cubic-bezier(.22,1,.36,1)' });
-            }
-        }
-
-        // Escolhe o primeiro ramo antes de o painel entrar na página, para o leitor de tela não anunciá-lo ao carregar
-        escolher(0, false);
-        seg.classList.add('seg-ativo');
-        seg.append(grupo, painel);
     }
 
     /* ---------- Endereço limpo: rola até a seção sem colocar #seção na barra ---------- */

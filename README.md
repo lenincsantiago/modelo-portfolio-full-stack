@@ -6,8 +6,10 @@ Site de uma página para quem vende **sites para pequenos negócios** e também 
 - topo com um título que se reveza e um celular com botões que funcionam (voltar, avançar e abas),
   que troca entre exemplos de sites (mini-páginas de negócios fictícios);
 - três "camadas" coloridas (Sites, Sistemas, Jogos) que se empilham ao rolar;
-- projetos, o problema do cliente, tipos de negócio, o que todo site inclui, como funciona e como
-  contratar, quem faz, perguntas frequentes e formulário de contato;
+- projetos, "Como funciona" (o que todo site inclui, passo a passo e como contratar), quem faz,
+  perguntas frequentes e formulário de contato;
+- menu com um traço na seção que está na tela e botões flutuantes (WhatsApp, assistente e voltar ao
+  topo) que aparecem e somem conforme a rolagem;
 - um **assistente em modo terminal** (botão `?` ou Ctrl+K): responde dúvidas e aceita comandos
   (`ls`, `cat jogos`, `whoami`, `sudo contratar`), tudo no navegador, sem enviar nada a ninguém;
 - uma página por serviço (`/servicos/<nome>`), com subpáginas dentro de "Sites e landing pages", política de privacidade (LGPD), página 404, `sitemap.xml`,
@@ -38,8 +40,8 @@ Abra `http://127.0.0.1:8080`. O `roteador-local.php` imita as regras do `.htacce
 ## Configurar
 
 1. **`site/config.php`**: domínio do site e e-mail que recebe o formulário de contato.
-2. **`site/data/site.json`**: nome, marca, WhatsApp, e-mail, LinkedIn, cidade, texto "Sobre", tipos de
-   negócio, serviços (os três principais ficam em `/servicos/<slug>`; os demais viram subpáginas em
+2. **`site/data/site.json`**: nome, marca, WhatsApp, e-mail, LinkedIn, cidade, texto "Sobre",
+   serviços (os três principais ficam em `/servicos/<slug>`; os demais viram subpáginas em
    `/servicos/sites-e-landing-pages/<slug>`; a lista dos principais está em `site/includes/dados.php`), etapas, projetos, perguntas
    frequentes e as respostas do assistente. Depois de editar, confira se o arquivo continua sendo um JSON válido.
    **E-mail do formulário:** muitas hospedagens recusam o `mail()` do PHP. Crie uma caixa de e-mail do seu
